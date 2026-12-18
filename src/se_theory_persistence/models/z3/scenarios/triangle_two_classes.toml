@@ -1,0 +1,32 @@
+schema = "se-z3-scenario-1"
+id = "triangle-two-classes"
+question = "With a, b, and c asserted pairwise distinct and at most two classes, how are claims reported?"
+lean = [
+    "PS.DEF.ADMITS_CLASSES",
+    "PS.DEF.CONSISTENT",
+    "PS.DEF.FORCED_SAME",
+    "PS.DEF.FORCED_DISTINCT",
+    "PS.THM.NOT_ADMITS_TWO_CLASSES_OF_TRIANGLE",
+    "PS.THM.CONSISTENT_OF_ADMITS_CLASSES",
+]
+seed = 0
+limitations = "The commitments are Consistent, but AdmitsClasses fails for two classes, so no interpretation exists and ForcedSame and ForcedDistinct both hold vacuously for every pair. The lean column reads Required and Forbidden, which cannot see the limit."
+
+carrier = ["a", "b", "c", "d"]
+max_classes = 2
+distinct = [["a", "b"], ["b", "c"], ["a", "c"]]
+
+[[claim]]
+pair = ["a", "b"]
+expected = "no-interpretation"
+expected_lean = "forbidden"
+
+[[claim]]
+pair = ["a", "c"]
+expected = "no-interpretation"
+expected_lean = "forbidden"
+
+[[claim]]
+pair = ["a", "d"]
+expected = "no-interpretation"
+expected_lean = "undetermined"

@@ -66,3 +66,10 @@ features = [
 # [project.plugins.mkdocstrings.handlers.python.options]
 # show_submodules = true # WHY: One ::: line documents every module.
 # show_source = false # WHY: Keep the page short; the code is on GitHub.
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"] # WHY: Find the package in src/ without installing it.
+
+[project.plugins.mkdocstrings.handlers.python.options]
+show_submodules = true # WHY: One ::: line documents every module.
+show_source = false # WHY: Keep the page short; the code is on GitHub.

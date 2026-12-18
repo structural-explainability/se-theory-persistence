@@ -1,0 +1,22 @@
+schema = "se-z3-scenario-1"
+id = "inconsistent-commitments"
+question = "How are claims reported when a and b are same, b and c are same, and a and c are distinct?"
+lean = [
+    "PS.DEF.CONSISTENT",
+    "PS.THM.CONSISTENT_IFF_EXISTS_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+]
+seed = 0
+limitations = "Lean's Forbidden holds for every pair here. This scenario reports inconsistent instead, to keep the cause visible."
+
+carrier = ["a", "b", "c", "d"]
+same = [["a", "b"], ["b", "c"]]
+distinct = [["a", "c"]]
+
+[[claim]]
+pair = ["a", "b"]
+expected = "inconsistent"
+
+[[claim]]
+pair = ["a", "d"]
+expected = "inconsistent"

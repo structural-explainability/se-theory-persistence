@@ -1,0 +1,27 @@
+schema = "se-z3-scenario-1"
+id = "no-class-limit"
+question = "With 0 and 1 asserted distinct, 1 and 2 asserted distinct, and no class limit, which pairs are required, forbidden, or undetermined?"
+lean = [
+    "PS.DEF.PATH_DISTINCT",
+    "PS.DEF.NO_SAME",
+    "PS.THM.PATH_DISTINCT_NOT_REQUIRED",
+    "PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+]
+seed = 0
+limitations = "Same commitments as class-limit, without the limit. Agreement here does not establish the Lean theorems."
+
+carrier = ["0", "1", "2"]
+distinct = [["0", "1"], ["1", "2"]]
+
+[[claim]]
+pair = ["0", "2"]
+expected = "undetermined"
+
+[[claim]]
+pair = ["0", "1"]
+expected = "forbidden"
+
+[[claim]]
+pair = ["1", "2"]
+expected = "forbidden"

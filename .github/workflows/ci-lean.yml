@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/ci-lean.yml (ALL-SE-LEAN-REPOS)
 # ============================================================
-# UPDATED: 2026-10-29
+# UPDATED: 2026-12-18
 
 name: CI (SE Lean)
 
@@ -92,6 +92,10 @@ jobs:
           build: false
           test: false
           lint: false
+          axiom-audit: true
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+        # WHY: Verify that compiled declarations depend only on permitted axioms.
+        # REQ: Keep the axiom allowlist consistent with rel.ps1 C2.
 
       - name: C4) Scan source for axioms (repos with SE theory dependencies)
         if: steps.se-deps.outputs.has_se_deps == 'true'

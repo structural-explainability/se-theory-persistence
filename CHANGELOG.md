@@ -11,6 +11,23 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- **Z3 models** (`src/se_theory_persistence/models/z3/`): finite scenarios that
+  compute each claim's status two ways, with Z3 over every admissible relation
+  and from the Lean definitions of Required and Forbidden, and compare both
+  against expected statuses.
+- **Class limit:** scenarios may set `max_classes`. Z3 then reads the claim
+  under `AtMostClasses` and reports forced-same, forced-distinct, open-under,
+  or no-interpretation; the Lean definitions ignore the limit.
+- **Scenarios:** forced distinction, inconsistent commitments, no class limit,
+  class limit (`PS.THM.PATH_DISTINCT_FORCED_SAME`,
+  `PS.THM.PATH_DISTINCT_NOT_REQUIRED`), and a triangle in two classes
+  (`PS.THM.NOT_ADMITS_TWO_CLASSES_OF_TRIANGLE`).
+- **Encoding checks** (`tests/test_encoding.py`): admissible relations counted
+  against Bell numbers, every scenario, and every commitment set on three
+  elements, with and without class limits of 1, 2, and 3.
+
 ### Changed
 
 - Updated supporting files with `uvx pup-up@0.3.1`.
@@ -206,9 +223,6 @@ uv self update
 uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
-
-uv lock --upgrade
-uv sync --all-extras
 ```
 
 Required. Update GitHub Actions and

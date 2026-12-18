@@ -2,14 +2,14 @@
 
 <#
 ============================================================
-sit.ps1 (ALL-PY-REPOS)
+sit.ps1 (ALL-PY-SRC-REPOS)
 ============================================================
 Updated: 2026-12-06
 FOR: Windows PowerShell. On macOS or Linux, use sit.sh instead.
 
 WHAT: Gets a project situated in one command: installs Python,
-      updates and syncs dependencies, runs Git hooks,
-      and builds the docs.
+      updates and syncs dependencies, runs Git hooks, type checks,
+      runs tests, and builds the docs.
 
 HOW: 1. Open the project folder in VS Code.
         Use one VS Code window per project.
@@ -31,7 +31,7 @@ HOW: 1. Open the project folder in VS Code.
 
 OBS: Updates dependency and hook versions, then stages changes
      with git add . Review all changes before committing.
-OBS: Skips the docs build with a note if zensical.toml is missing.
+OBS: Skips tests or docs with a note if tests/ or zensical.toml is missing.
 ============================================================
 #>
 
@@ -79,6 +79,29 @@ uvx prek run --all-files
 # stage corrections and require a successful second pass
 Invoke-Step { git add . }
 Invoke-Step { uvx prek run --all-files }
+
+# === Type check ===
+Invoke-ReportOnly { uv run ty check } "ty found type issues (see above). Continuing; fix them when you can."
+
+# === Tests ===
+$testFiles = @()
+if (Test-Path -LiteralPath "tests" -PathType Container) {
+    $testFiles = @(Get-ChildItem -Path "tests" -Recurse -File -Include "test_*.py", "*_test.py")
+}
+if ($testFiles.Count -eq 0) {
+    Write-Skip "To run tests, add a tests/ folder to the project root with at least one test file, such as tests/test_example.py."
+}
+else {
+    uv run python -m pytest
+    if ($LASTEXITCODE -eq 5) {
+        # OBS: pytest exit code 5 means no tests were collected.
+        Write-Skip "pytest found no tests. Add at least one function named test_... to a file in tests/."
+    }
+    elseif ($LASTEXITCODE -ne 0) {
+        Write-Host "FAILED (exit $LASTEXITCODE): tests did not pass. Read the pytest output above." -ForegroundColor Red
+        exit $LASTEXITCODE
+    }
+}
 
 # === Docs ===
 if (Test-Path -LiteralPath "zensical.toml" -PathType Leaf) {

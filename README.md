@@ -34,6 +34,11 @@ Successful compilation verifies formal declarations against their
 stated assumptions; it does not establish the scientific adequacy
 of those assumptions or interpretations.
 
+The Z3 models under `src/se_theory_persistence/models/z3/` are checks,
+not definitions.
+They compare finite cases against the Lean definitions
+and do not establish the Lean theorems.
+
 ## Import
 
 Downstream Lean projects should import the public surface:
@@ -108,6 +113,9 @@ uvx se-theory-reference-kit@latest inspect
 
 # validate SE manifest file
 uvx se-manifest-schema validate-manifest --path SE_MANIFEST.toml --strict
+
+# run z3
+uv run python -m se_theory_persistence.models.z3.run_scenarios
 
 # save progress
 git add -A

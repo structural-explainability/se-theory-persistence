@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ============================================================
-# sit.sh (ALL-PY-REPOS)
+# sit.sh (ALL-PY-SRC-REPOS)
 # ============================================================
 # Updated: 2026-12-06
 # FOR: macOS and Linux (bash or zsh). On Windows, use sit.ps1 instead.
 #
 # WHAT: Gets a project situated in one command: installs Python,
-#       updates and syncs dependencies, runs Git hooks,
-#       and builds the docs.
+#       updates and syncs dependencies, runs Git hooks, type checks,
+#       runs tests, and builds the docs.
 #
 # HOW: 1. Open the project folder in VS Code.
 #         Use one VS Code window per project.
@@ -22,7 +22,7 @@
 #
 # OBS: Updates dependency and hook versions, then stages changes
 #      with git add . Review all changes before committing.
-# OBS: Skips the docs build with a note if zensical.toml is missing.
+# OBS: Skips tests or docs with a note if tests/ or zensical.toml is missing.
 # ============================================================
 
 set -euo pipefail
@@ -73,6 +73,25 @@ uvx prek run --all-files || true
 # stage corrections and require a successful second pass
 step git add .
 step uvx prek run --all-files
+
+# === Type check ===
+report_only "ty found type issues (see above). Continuing; fix them when you can." \
+    uv run ty check
+
+# === Tests ===
+if [ -d tests ] && [ -n "$(find tests -type f \( -name 'test_*.py' -o -name '*_test.py' \))" ]; then
+    code=0
+    uv run python -m pytest || code=$?
+    if [ "$code" -eq 5 ]; then
+        # OBS: pytest exit code 5 means no tests were collected.
+        skip "pytest found no tests. Add at least one function named test_... to a file in tests/."
+    elif [ "$code" -ne 0 ]; then
+        printf '%sFAILED (exit %s): tests did not pass. Read the pytest output above.%s\n' "$RED" "$code" "$RESET"
+        exit "$code"
+    fi
+else
+    skip "To run tests, add a tests/ folder to the project root with at least one test file, such as tests/test_example.py."
+fi
 
 # === Docs ===
 if [ -f zensical.toml ]; then

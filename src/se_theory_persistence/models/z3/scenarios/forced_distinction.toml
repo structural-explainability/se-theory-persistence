@@ -1,0 +1,38 @@
+schema = "se-z3-scenario-1"
+id = "forced-distinction"
+question = "Which pairs are required, forbidden, or undetermined when a and b are asserted same and b and c are asserted distinct?"
+lean = [
+    "PS.DEF.REQUIRED",
+    "PS.DEF.FORBIDDEN",
+    "PS.DEF.UNDETERMINED",
+    "PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+    "PS.THM.UNDETERMINED_IFF",
+    "PS.THM.FORBIDDEN_OF_REQUIRED_OF_DISTINCT",
+]
+seed = 0
+limitations = "Carrier of four elements. Agreement here does not establish the Lean theorems."
+
+carrier = ["a", "b", "c", "d"]
+same = [["a", "b"]]
+distinct = [["b", "c"]]
+
+[[claim]]
+pair = ["a", "b"]
+expected = "required"
+
+[[claim]]
+pair = ["b", "c"]
+expected = "forbidden"
+
+[[claim]]
+pair = ["a", "c"]
+expected = "forbidden"
+
+[[claim]]
+pair = ["a", "d"]
+expected = "undetermined"
+
+[[claim]]
+pair = ["c", "d"]
+expected = "undetermined"

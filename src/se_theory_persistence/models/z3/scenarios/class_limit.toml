@@ -1,0 +1,34 @@
+schema = "se-z3-scenario-1"
+id = "class-limit"
+question = "With 0 and 1 asserted distinct, 1 and 2 asserted distinct, and at most two classes, which pairs are forced?"
+lean = [
+    "PS.DEF.PATH_DISTINCT",
+    "PS.DEF.NO_SAME",
+    "PS.DEF.AT_MOST_CLASSES",
+    "PS.DEF.FORCED_SAME",
+    "PS.DEF.FORCED_DISTINCT",
+    "PS.THM.PATH_DISTINCT_FORCED_SAME",
+    "PS.THM.PATH_DISTINCT_NOT_REQUIRED",
+    "PS.THM.FORBIDDEN_IMP_FORCED_DISTINCT",
+]
+seed = 0
+limitations = "The z3 column reads ForcedSame, ForcedDistinct, and OpenUnder under AtMostClasses 2. The lean column reads Required and Forbidden, which cannot see the limit. The Lean theorems give Required implies ForcedSame, not the converse."
+
+carrier = ["0", "1", "2"]
+max_classes = 2
+distinct = [["0", "1"], ["1", "2"]]
+
+[[claim]]
+pair = ["0", "2"]
+expected = "forced-same"
+expected_lean = "undetermined"
+
+[[claim]]
+pair = ["0", "1"]
+expected = "forced-distinct"
+expected_lean = "forbidden"
+
+[[claim]]
+pair = ["1", "2"]
+expected = "forced-distinct"
+expected_lean = "forbidden"
