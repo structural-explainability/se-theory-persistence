@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated supporting files with `uvx pup-up@0.3.1`.
+
 ### Planned
 
 - Carrier-sensitive comparison of identity relations across distinct carriers and dynamics
@@ -194,32 +198,39 @@ Follow these steps exactly when creating a new release.
 
 ### Task 2. Set Up and Validate
 
-```pwsh
-# set up or update Python environment
-# Run repository checks.
-.\sit.ps1
+Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
 
-# Update GitHub Actions and pin all action references to immutable SHAs.
-uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
-
-# Audit the resulting GitHub configuration for security findings.
-# NO .github\workflows\deploy-zensical.yml
-# YES  .github\workflows\deploy-zensical-lean.yml
-uvx zizmor@latest .github/
-# Some suppressed are still okay
-
-# Validate.
-uvx cffconvert --validate
-uvx se-manifest-schema validate-manifest --strict
-
-# Format Markdown.
+```shell
+git update-git-for-windows
+uv self update
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
 
-.\rel.ps1
-.\sit.ps1
+uv lock --upgrade
+uv sync --all-extras
 ```
 
-Review all generated and modified files before committing.
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
+
+```shell
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
+uvx zizmor@latest .github/
+```
+
+Always last. Get situated for release.
+If Mac/linux, use `bash sit.sh`.
+
+```shell
+./rel.ps1
+./sit.ps1
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
+```
 
 Review all generated and modified files before committing.
 
