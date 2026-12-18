@@ -60,7 +60,8 @@ Take four things, `a, b, c, d`, and declare
 - `a = c` is forbidden. If a were c, then b would be c, which was ruled out.
 - `a = d` is undetermined. No declaration settles it either way.
 
-Lean proves that this works for any commitments on any set.
+The Lean theory establishes the corresponding results
+for arbitrary carriers and consistent commitments.
 
 ### Lean Limits
 
@@ -70,8 +71,9 @@ If a definition says something slightly different
 from what was intended,
 the theorems can remain provable while concerning the wrong thing.
 
-A second, independent check is therefore needed
-to confirm that the definitions mean what is intended.
+Independent computational investigations can help identify
+discrepancies between formal definitions and their
+intended interpretations.
 
 ### Z3
 
@@ -180,8 +182,9 @@ but not formalized.
 ### What This Adds
 
 - An independent reading of the definitions.
-  A mismatch between what a definition says and what was intended
-  would show up as a disagreement.
+  A disagreement may reveal a discrepancy between
+  a formal definition, its computational encoding,
+  and its intended interpretation.
 - Runnable examples with recorded expectations and a fixed random seed,
   with the Z3 version printed on each run,
   so that any reader can reproduce them.

@@ -34,11 +34,11 @@ def main(argv: list[str]) -> int:
         scenario = load_scenario(path)
         print(f"\n{scenario.id} (seed {scenario.seed})")
         print(f"  question: {scenario.question}")
-        print(f"  lean: {', '.join(scenario.lean)}")
+        print(f"  Lean declarations: {', '.join(scenario.lean)}")
         limit = scenario.commitments.max_classes
         if limit is not None:
             print(f"  class limit: at most {limit} (z3 only)")
-        print(f"  {'claim':<10}{'expected':<34}{'z3':<19}{'lean':<14}result")
+        print(f"  {'claim':<10}{'expected':<34}{'z3':<19}{'reference':<14}result")
         for r in evaluate(scenario):
             label = f"{r.pair[0]}~{r.pair[1]}"
             expected = r.expected.value

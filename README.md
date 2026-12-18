@@ -98,7 +98,6 @@ uvx se-theory-reference-kit@latest validate --strict
 # scaffold reference artifacts from Lean public declarations
 uvx se-theory-reference-kit@latest scaffold
 uvx se-theory-reference-kit@latest scaffold --dry-run
-uvx se-theory-reference-kit@latest scaffold --overwrite
 
 # regenerate or check generated JSON artifacts from reference TOML
 uvx se-theory-reference-kit@latest export

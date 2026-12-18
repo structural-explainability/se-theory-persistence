@@ -106,5 +106,8 @@ and the claim is evaluated with $L$ added.
 
 Required implies forced same (`PS.THM.REQUIRED_IMP_FORCED_SAME`),
 but not the reverse.
-The Lean definitions of Required and Forbidden cannot see the limit,
-so the Lean column of a limited scenario keeps the plain names.
+The `reference` column reports results from a Python implementation
+of the Lean definitions of Required and Forbidden.
+These definitions are independent of the class limit,
+so the reference column retains the unrestricted classifications.
+The scenario runner does not invoke Lean directly.
