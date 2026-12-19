@@ -4,7 +4,7 @@
 =================================
 rel.ps1 (ALL SE LEAN REPOS)
 =================================
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 Run the repository lean release-validation sequence.
 It does not build or publish a local Python package.
