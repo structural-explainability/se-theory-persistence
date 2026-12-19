@@ -1,0 +1,201 @@
+schema = "se-alloy-scenario-1"
+id = "assumption-sensitivity"
+question = "Which commitment theorems survive when admissibility drops one property of an equivalence relation, and on what smallest carrier does each one fail?"
+lean = [
+    "PS.DEF.ADMISSIBLE",
+    "PS.DEF.CONSISTENT",
+    "PS.DEF.REQUIRED",
+    "PS.DEF.FORBIDDEN",
+    "PS.THM.CONSISTENT_OF_ADMISSIBLE",
+    "PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+]
+model = "../assumption_sensitivity.als"
+limitations = "Experiment 02. Expected outcomes were predicted by hand before the first run. Each result holds for the stated carrier size only. A counterexample on a weakened variant says the Lean theorem depends on that property; it does not challenge the theorem, whose hypotheses include all three properties. Smallest failing carriers are exact within this encoding because each command fixes the carrier size. Only the forward directions of the iff theorems are checked."
+
+[[command]]
+label = "ConsistentOfTolerance_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "ConsistentOfTolerance_3"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "counterexample-found"
+note = "Smallest failing carrier without transitivity: a=b, b=c, a!=c."
+
+[[command]]
+label = "ConsistentOfPreorder_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "ConsistentOfPreorder_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "counterexample-found"
+note = "Smallest failing carrier without symmetry."
+
+[[command]]
+label = "ConsistentOfNoRefl_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "counterexample-found"
+note = "Fails on one state: x!=x is generated-inconsistent, but the empty relation respects it."
+
+[[command]]
+label = "RequiredInEveryTolerance_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "RequiredInEveryTolerance_3"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "RequiredInEveryPreorder_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "RequiredInEveryPreorder_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "RequiredInEveryNoRefl_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "counterexample-found"
+note = "Every x~x is required; the empty relation separates it."
+
+[[command]]
+label = "ForbiddenInNoTolerance_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenInNoTolerance_3"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "ForbiddenInNoPreorder_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenInNoPreorder_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "ForbiddenInNoNoRefl_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "no-counterexample"
+note = "Holds on one state; fails on two."
+
+[[command]]
+label = "ForbiddenInNoNoRefl_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "ForbiddenInNoAdmissible3_3"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "no-counterexample"
+note = "Control: with full admissibility the theorem holds on the same carrier."
+
+[[command]]
+label = "InconsistentButTolerated"
+kind = "run"
+scope = "for exactly 3 State, 3 Class"
+expected = "instance-found"
+note = "Each step passes and the generated relation fails: the pattern behind Operational Identity's transitivity assumption."
+
+# === Restricted to consistent commitments ===
+
+[[command]]
+label = "RequiredInEveryToleranceConsistent_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "RequiredInEveryToleranceConsistent_3"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "counterexample-found"
+note = "Consistency does not remove the dependence on transitivity."
+
+[[command]]
+label = "RequiredInEveryPreorderConsistent_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "RequiredInEveryPreorderConsistent_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "RequiredInEveryNoReflConsistent_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "counterexample-found"
+note = "No commitments at all: x ~ x is required, and the empty relation omits it."
+
+[[command]]
+label = "ForbiddenInNoToleranceConsistent_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenInNoToleranceConsistent_3"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "ForbiddenInNoPreorderConsistent_1"
+kind = "check"
+scope = "for exactly 1 State, 1 Class"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenInNoPreorderConsistent_2"
+kind = "check"
+scope = "for exactly 2 State, 2 Class"
+expected = "counterexample-found"
+
+[[command]]
+label = "ForbiddenInNoNoReflConsistent_5"
+kind = "check"
+scope = "for 5 State, 5 Class"
+expected = "no-counterexample"
+note = "The dependence on reflexivity disappears under consistency; proved in Lean as PS.THM.NOT_MEM_OF_FORBIDDEN_SYMM_TRANS."
+
+[[command]]
+label = "ForbiddenInNoNoReflIrreflexiveD_5"
+kind = "check"
+scope = "for 5 State, 5 Class"
+expected = "no-counterexample"
+note = "The weaker hypothesis used by the Lean proof: no reflexive pair in D."

@@ -82,6 +82,17 @@ run CD_Separated {
 assert CD_Undetermined { Undetermined[P, D, Sc, Sd] }
 check CD_Undetermined for exactly 4 State, 4 Class
 
+-- Joint choices: a~d and c~d are each undetermined, but an implementation
+-- cannot identify both, since that identifies a and c, which is forbidden.
+-- Pairwise statuses do not compose; joint compatibility needs its own check.
+run AD_CD_BothIdentified {
+  some E: State -> State | Admissible[E, P, D] and Sa -> Sd in E and Sc -> Sd in E
+} for exactly 4 State, 4 Class
+
+run AD_CD_BothSeparated {
+  some E: State -> State | Admissible[E, P, D] and Sa -> Sd not in E and Sc -> Sd not in E
+} for exactly 4 State, 4 Class
+
 -- Negative control, expected to fail: a and d are not identified
 -- in every admissible relation.
 assert AD_IdentifiedInEveryAdmissible {

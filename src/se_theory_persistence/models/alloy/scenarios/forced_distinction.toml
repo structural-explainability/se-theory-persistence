@@ -105,6 +105,19 @@ expected = "no-counterexample"
 note = "c~d undetermined, from the Lean definition."
 
 [[command]]
+label = "AD_CD_BothIdentified"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-instance"
+note = "Each choice is permitted alone; together they identify a and c, which is forbidden."
+
+[[command]]
+label = "AD_CD_BothSeparated"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "instance-found"
+
+[[command]]
 label = "AD_IdentifiedInEveryAdmissible"
 kind = "check"
 scope = "for exactly 4 State, 4 Class"

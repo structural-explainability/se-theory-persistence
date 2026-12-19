@@ -781,3 +781,23 @@ lean_symbol = "SE.Persistence.no_classification_realizes_firstOnly"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Licence"
 description = "No classification of the single operator relates 0 and 1 but not 2 and 3 on twoSteps. The identity of firstOnly is not the identity of any classification."
+
+[theorem.NotMemOfForbiddenSymmTransOfIrrefl]
+order = 78
+id = "NotMemOfForbiddenSymmTransOfIrrefl"
+cite_id = "PS.THM.NOT_MEM_OF_FORBIDDEN_SYMM_TRANS_OF_IRREFL"
+name = "Forbidden pairs are separated without reflexivity, when no distinct-commitment is reflexive"
+lean_symbol = "SE.Persistence.not_mem_of_forbidden_symm_trans_of_irrefl"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Status"
+description = "When no pair asserted distinct is reflexive, a symmetric, transitive relation containing P and no pair of D separates every forbidden pair. Adding the diagonal completes it to an admissible relation."
+
+[theorem.NotMemOfForbiddenSymmTrans]
+order = 79
+id = "NotMemOfForbiddenSymmTrans"
+cite_id = "PS.THM.NOT_MEM_OF_FORBIDDEN_SYMM_TRANS"
+name = "Under consistent commitments, forbidden pairs are separated without reflexivity"
+lean_symbol = "SE.Persistence.not_mem_of_forbidden_symm_trans"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Status"
+description = "Under consistent commitments, the forward direction of PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE holds for symmetric, transitive relations: reflexivity is not needed."

@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.7.0] - 2026-12-19
+
 ### Added
 
 - **Z3 models** (`src/se_theory_persistence/models/z3/`): finite scenarios that
@@ -39,6 +43,23 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   admissible relation and from the Lean definitions.
   Each model with an admissible relation includes a negative control that
   must produce a counterexample.
+- **Alloy experiment 02, assumption sensitivity**
+  (`assumption_sensitivity.als`): the forward directions of
+  `PS.THM.CONSISTENT_OF_ADMISSIBLE`, `PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE`, and
+  `PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE` each fail when admissibility drops
+  transitivity, symmetry, or reflexivity, with the smallest failing carrier
+  bracketed for each case.
+- `SE.Persistence.not_mem_of_forbidden_symm_trans`
+  (`PS.THM.NOT_MEM_OF_FORBIDDEN_SYMM_TRANS`): under consistent commitments, a
+  symmetric, transitive relation containing P and no pair of D separates every
+  forbidden pair, so the forward direction of
+  `PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE` does not need reflexivity.
+  `not_mem_of_forbidden_symm_trans_of_irrefl` proves it from the weaker
+  hypothesis that no pair asserted distinct is reflexive.
+  Motivated by experiment 02, whose checks restricted to consistent
+  commitments show this is the only dependence that disappears.
+- **Joint choices** (`forced_distinction.als`): two pairs that are each
+  undetermined cannot both be identified, so pairwise statuses do not compose.
 - **CI-Formal-Models workflow** (`.github/workflows/ci-formal-models.yml`):
   downloads the latest se-formal-model-kit-java release and runs
   `java -jar se-formal-model-kit-java.jar check`, uploading the JSON results.
@@ -223,10 +244,10 @@ Follow these steps exactly when creating a new release.
 
 ### Task 1. Update release metadata (manual edits)
 
-1.1. CITATION.cff: update version and date-released
-1.2. lakefile.toml: update version
-1.3. CHANGELOG.md: add section, move unreleased entries, update links
-1.4. pyproject.toml: update version (near top of the file)
+1.1. `CITATION.cff`: update version and date-released
+1.2. `lakefile.toml`: update version
+1.3. `CHANGELOG.md`: add section, move unreleased entries, update links
+1.4. `pyproject.toml`: update `[tool.hatch]` `version.fallback-version`
 
 ### Task 2. Set Up and Validate
 
@@ -259,6 +280,7 @@ If Mac/linux, use `bash sit.sh`.
 ./sit.ps1
 uvx cffconvert --validate
 uvx --with packaging validate-pyproject pyproject.toml
+uvx se-manifest-schema validate-manifest --strict
 ```
 
 Review all generated and modified files before committing.
@@ -311,7 +333,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.7.0
 [0.6.1]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.6.1
 [0.6.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.6.0
 [0.5.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.5.0

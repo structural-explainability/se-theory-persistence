@@ -134,6 +134,8 @@ git commit -m "update"
 git push -u origin main
 ```
 
+---
+
 ## Authority Manifest
 
 [.accountability/surfaces.toml](./.accountability/surfaces.toml)

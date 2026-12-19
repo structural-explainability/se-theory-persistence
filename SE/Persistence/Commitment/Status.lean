@@ -113,6 +113,49 @@ theorem forbidden_iff_forall_admissible {P D : C → C → Prop} {x y : C} :
         fun a b hp => Generated.rel (Or.inl hp), hcons⟩
       (generated_extend_self P x y)
 
+-- RR.DEFINES: PS.THM.NOT_MEM_OF_FORBIDDEN_SYMM_TRANS_OF_IRREFL
+/--
+The forward direction of `forbidden_iff_forall_admissible` does not need
+reflexivity when no pair asserted distinct is reflexive: a symmetric, transitive
+relation containing `P` and no pair of `D` separates every forbidden pair.
+Adding the diagonal completes it to an admissible relation.
+-/
+theorem not_mem_of_forbidden_symm_trans_of_irrefl {P D E : C → C → Prop}
+    (hirr : ∀ x, ¬ D x x)
+    (hsymm : ∀ a b, E a b → E b a) (htrans : ∀ a b c, E a b → E b c → E a c)
+    (hP : ∀ x y, P x y → E x y) (hD : ∀ x y, D x y → ¬ E x y)
+    {x y : C} (hf : Forbidden P D x y) : ¬ E x y := by
+  intro hxy
+  have hE' : Admissible P D (fun a b => a = b ∨ E a b) := by
+    refine ⟨⟨fun a => Or.inl rfl, ?_, ?_⟩, fun a b h => Or.inr (hP a b h), ?_⟩
+    · rintro a b (rfl | h)
+      · exact Or.inl rfl
+      · exact Or.inr (hsymm _ _ h)
+    · rintro a b c (rfl | h1) (rfl | h2)
+      · exact Or.inl rfl
+      · exact Or.inr h2
+      · exact Or.inr h1
+      · exact Or.inr (htrans _ _ _ h1 h2)
+    · rintro a b hd (rfl | h)
+      · exact hirr a hd
+      · exact hD a b hd h
+  exact forbidden_iff_forall_admissible.1 hf _ hE' (Or.inr hxy)
+
+-- RR.DEFINES: PS.THM.NOT_MEM_OF_FORBIDDEN_SYMM_TRANS
+/--
+Under consistent commitments, the forward direction of
+`forbidden_iff_forall_admissible` holds for symmetric, transitive relations:
+reflexivity is not needed. Consistency rules out a pair `x` asserted distinct
+from itself, since `Generated P x x` always holds.
+-/
+theorem not_mem_of_forbidden_symm_trans {P D E : C → C → Prop}
+    (hc : Consistent P D)
+    (hsymm : ∀ a b, E a b → E b a) (htrans : ∀ a b c, E a b → E b c → E a c)
+    (hP : ∀ x y, P x y → E x y) (hD : ∀ x y, D x y → ¬ E x y)
+    {x y : C} (hf : Forbidden P D x y) : ¬ E x y :=
+  not_mem_of_forbidden_symm_trans_of_irrefl
+    (fun a hd => hc a a hd (Generated.refl a)) hsymm htrans hP hD hf
+
 -- RR.DEFINES: PS.THM.UNDETERMINED_IFF
 /--
 Under consistent commitments, a pair is undetermined exactly when one
