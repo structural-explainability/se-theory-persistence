@@ -15,6 +15,24 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [0.7.0] - 2026-12-19
 
+### Highlights
+
+- **Three computational representations agree.** Z3 and the Lean
+  definitions give the same commitment statuses on every recorded scenario and
+  on every commitment set over three elements. Alloy gives the same statuses on
+  the recorded scenarios and finds no counterexample to the commitment
+  theorems within five states. This is finite evidence; Lean remains
+  authoritative.
+- **Each commitment theorem depends on all three properties of an
+  equivalence.** Experiment 02 weakens admissibility one property at a time
+  and finds the smallest carrier on which each theorem fails.
+- **One dependence disappears under consistency.** Explaining why Forbidden
+  needed two states without reflexivity led to a new Lean theorem: under
+  consistent commitments, Forbidden does not need reflexivity.
+- **Pairwise statuses do not compose.** Two identifications that are each
+  undetermined can be jointly forbidden, so individually permissible identity
+  decisions need not be jointly permissible.
+
 ### Added
 
 - **Z3 models** (`src/se_theory_persistence/models/z3/`): finite scenarios that
