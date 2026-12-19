@@ -1,0 +1,106 @@
+schema = "se-alloy-scenario-1"
+id = "commitment-theorems"
+question = "Do the commitment theorems hold for every same- and distinct-commitment set and every candidate relation on carriers of up to five states?"
+lean = [
+    "PS.DEF.ADMISSIBLE",
+    "PS.DEF.CONSISTENT",
+    "PS.DEF.REQUIRED",
+    "PS.DEF.FORBIDDEN",
+    "PS.DEF.UNDETERMINED",
+    "PS.DEF.ADMITS_CLASSES",
+    "PS.THM.CONSISTENT_OF_ADMISSIBLE",
+    "PS.THM.ADMISSIBLE_GENERATED_OF_CONSISTENT",
+    "PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_OF_DISTINCT",
+    "PS.THM.FORBIDDEN_OF_REQUIRED_OF_DISTINCT",
+    "PS.THM.CONSISTENT_OF_ADMITS_CLASSES",
+    "PS.THM.REQUIRED_IMP_FORCED_SAME",
+    "PS.THM.FORBIDDEN_IMP_FORCED_DISTINCT",
+]
+model = "../commitment_theorems.als"
+limitations = "Bounded evidence, not proof: no counterexample on carriers of up to five states (and up to five class labels). Each iff theorem is checked as a forward direction plus a witness for the converse, since Alloy cannot quantify over every admissible relation inside a negation. The class-limit theorems are checked for the AtMostClasses constraint only, not for every constraint. The module and the Z3 encoding were both written from the same Lean definitions, so a shared misreading would not appear as a disagreement (SR-003)."
+
+[[command]]
+label = "ConsistentOfAdmissible"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+
+[[command]]
+label = "AdmissibleGeneratedOfConsistent"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+
+[[command]]
+label = "RequiredInEveryAdmissible"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+note = "Forward direction of PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE."
+
+[[command]]
+label = "NotRequiredWitness"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+note = "Converse of PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE, witnessed by the generated relation."
+
+[[command]]
+label = "ForbiddenInNoAdmissible"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+note = "Forward direction of PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE."
+
+[[command]]
+label = "NotForbiddenWitness"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+note = "Converse of PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE, witnessed by the relation generated with the pair added."
+
+[[command]]
+label = "ForbiddenOfDistinct"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenOfRequiredOfDistinct"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+
+[[command]]
+label = "ConsistentOfAdmitsClasses"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+
+[[command]]
+label = "RequiredImpForcedSame"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+
+[[command]]
+label = "ForbiddenImpForcedDistinct"
+kind = "check"
+scope = "for 5"
+expected = "no-counterexample"
+
+[[command]]
+label = "NotForbiddenInEveryAdmissible"
+kind = "check"
+scope = "for 5"
+expected = "counterexample-found"
+note = "Negative control: a false claim the encoding must refute."
+
+[[command]]
+label = "SomeUndetermined"
+kind = "run"
+scope = "for 5"
+expected = "instance-found"
+note = "Non-vacuity: consistent commitments with an undetermined pair exist."

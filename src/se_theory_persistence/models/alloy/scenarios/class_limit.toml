@@ -1,0 +1,57 @@
+schema = "se-alloy-scenario-1"
+id = "class-limit"
+question = "With 0 and 1 asserted distinct, 1 and 2 asserted distinct, and at most two classes, are 0 and 2 forced same, and are they required?"
+lean = [
+    "PS.DEF.AT_MOST_CLASSES",
+    "PS.DEF.FORCED_SAME",
+    "PS.DEF.OPEN_UNDER",
+    "PS.DEF.ADMITS_CLASSES",
+    "PS.DEF.REQUIRED",
+    "PS.DEF.UNDETERMINED",
+    "PS.THM.PATH_DISTINCT_FORCED_SAME",
+    "PS.THM.PATH_DISTINCT_NOT_REQUIRED",
+    "PS.THM.REQUIRED_IMP_FORCED_SAME",
+]
+model = "../class_limit.als"
+limitations = "Same commitments as the Z3 class-limit scenario. The carrier is exactly three states, so each command searches every relation on it and the results are exhaustive for this carrier only. ForcedSame without Required shows that the converse of PS.THM.REQUIRED_IMP_FORCED_SAME fails here; it says nothing about other carriers."
+
+[[command]]
+label = "ForcedSameUnderTwoClasses"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "no-counterexample"
+note = "0 and 2 are forced same under AtMostClasses 2."
+
+[[command]]
+label = "AdmitsTwoClasses"
+kind = "run"
+scope = "for exactly 3 State, 3 Class"
+expected = "instance-found"
+note = "An interpretation within two classes exists, so the forced-same result is not vacuous."
+
+[[command]]
+label = "NotRequired02"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "no-counterexample"
+note = "0 and 2 are not required."
+
+[[command]]
+label = "IdentifiedWithoutLimit"
+kind = "run"
+scope = "for exactly 3 State, 3 Class"
+expected = "instance-found"
+
+[[command]]
+label = "SeparatedWithoutLimit"
+kind = "run"
+scope = "for exactly 3 State, 3 Class"
+expected = "instance-found"
+note = "With the previous command: without the limit, 0 and 2 are undetermined."
+
+[[command]]
+label = "ForcedSameWithoutLimit"
+kind = "check"
+scope = "for exactly 3 State, 3 Class"
+expected = "counterexample-found"
+note = "Negative control: without the limit, 0 and 2 are not forced same."

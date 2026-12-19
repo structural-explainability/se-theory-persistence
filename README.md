@@ -39,6 +39,14 @@ not definitions.
 They compare finite cases against the Lean definitions
 and do not establish the Lean theorems.
 
+The Alloy models under `src/se_theory_persistence/models/alloy/`
+are also checks, not definitions.
+They search every commitment set up to a stated scope
+for counterexamples to the commitment theorems.
+A missing counterexample is bounded evidence, not proof.
+The CI-Formal-Models workflow runs them with
+[se-formal-model-kit-java](https://github.com/structural-explainability/se-formal-model-kit-java).
+
 ## Import
 
 Downstream Lean projects should import the public surface:
@@ -115,6 +123,10 @@ uvx se-manifest-schema validate-manifest --path SE_MANIFEST.toml --strict
 
 # run z3
 uv run python -m se_theory_persistence.models.z3.run_scenarios
+
+# run alloy (Java 21 or later; fetches the kit jar, which fetches Alloy)
+curl -fsSL -o se-formal-model-kit-java.jar https://github.com/structural-explainability/se-formal-model-kit-java/releases/latest/download/se-formal-model-kit-java.jar
+java -jar se-formal-model-kit-java.jar check
 
 # save progress
 git add -A

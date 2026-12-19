@@ -1,0 +1,47 @@
+schema = "se-alloy-scenario-1"
+id = "inconsistent-commitments"
+question = "How are claims reported when a and b are same, b and c are same, and a and c are distinct?"
+lean = [
+    "PS.DEF.ADMISSIBLE",
+    "PS.DEF.CONSISTENT",
+    "PS.DEF.FORBIDDEN",
+    "PS.THM.CONSISTENT_IFF_EXISTS_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+]
+model = "../inconsistent_commitments.als"
+limitations = "Same question as the Z3 scenario inconsistent-commitments. The carrier is exactly four states, so the results are exhaustive for that carrier only. With no admissible relation, every assertion over admissible relations passes vacuously; the two contradictory a~d assertions are recorded to show that vacuity, not as evidence about the pair. No negative control is possible for the same reason."
+
+[[command]]
+label = "SomeAdmissible"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-instance"
+note = "Inconsistent: no admissible relation exists."
+
+[[command]]
+label = "NotConsistent"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "Inconsistent, from the Lean definition."
+
+[[command]]
+label = "AD_IdentifiedInEveryAdmissible"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "Vacuous; passes together with AD_SeparatedInEveryAdmissible."
+
+[[command]]
+label = "AD_SeparatedInEveryAdmissible"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "Vacuous; passes together with AD_IdentifiedInEveryAdmissible."
+
+[[command]]
+label = "AB_Forbidden"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "Lean's Forbidden holds for every pair, even one asserted same."

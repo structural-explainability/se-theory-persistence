@@ -27,6 +27,21 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - **Encoding checks** (`tests/test_encoding.py`): admissible relations counted
   against Bell numbers, every scenario, and every commitment set on three
   elements, with and without class limits of 1, 2, and 3.
+- **Alloy models** (`src/se_theory_persistence/models/alloy/`): a shared
+  `commitments` module and bounded checks of the commitment theorems over
+  every commitment set and candidate relation on up to five states,
+  including `PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE` and
+  `PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE` (each as a forward direction plus a
+  converse witness), the class-limit scenario
+  (`PS.THM.PATH_DISTINCT_FORCED_SAME`, `PS.THM.PATH_DISTINCT_NOT_REQUIRED`),
+  and the forced-distinction and inconsistent-commitments scenarios, which
+  repeat the first Z3 experiments and read each status both through every
+  admissible relation and from the Lean definitions.
+  Each model with an admissible relation includes a negative control that
+  must produce a counterexample.
+- **CI-Formal-Models workflow** (`.github/workflows/ci-formal-models.yml`):
+  downloads the latest se-formal-model-kit-java release and runs
+  `java -jar se-formal-model-kit-java.jar check`, uploading the JSON results.
 
 ### Changed
 

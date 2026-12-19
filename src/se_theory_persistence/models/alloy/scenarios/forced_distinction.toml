@@ -1,0 +1,112 @@
+schema = "se-alloy-scenario-1"
+id = "forced-distinction"
+question = "Which pairs are required, forbidden, or undetermined when a and b are asserted same and b and c are asserted distinct?"
+lean = [
+    "PS.DEF.ADMISSIBLE",
+    "PS.DEF.CONSISTENT",
+    "PS.DEF.REQUIRED",
+    "PS.DEF.FORBIDDEN",
+    "PS.DEF.UNDETERMINED",
+    "PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE",
+    "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+    "PS.THM.UNDETERMINED_IFF",
+    "PS.THM.FORBIDDEN_OF_REQUIRED_OF_DISTINCT",
+]
+model = "../forced_distinction.als"
+limitations = "Same question as the Z3 scenario forced-distinction. The carrier is exactly four states, so the results are exhaustive for that carrier only; no-counterexample is not a proof. Each status is read two ways, through every admissible relation and from the Lean definitions in the commitments module, which were both written from the same Lean source (SR-003)."
+
+[[command]]
+label = "SomeAdmissible"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "instance-found"
+note = "Consistent, so the assertions below are not vacuous."
+
+[[command]]
+label = "AB_IdentifiedInEveryAdmissible"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "a~b required, through admissible relations."
+
+[[command]]
+label = "AB_Required"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "a~b required, from the Lean definition."
+
+[[command]]
+label = "BC_SeparatedInEveryAdmissible"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "b~c forbidden, through admissible relations."
+
+[[command]]
+label = "BC_Forbidden"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "b~c forbidden, from the Lean definition."
+
+[[command]]
+label = "AC_SeparatedInEveryAdmissible"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "a~c forbidden, through admissible relations."
+
+[[command]]
+label = "AC_Forbidden"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "a~c forbidden, from the Lean definition."
+
+[[command]]
+label = "AD_Identified"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "instance-found"
+note = "a~d undetermined, with AD_Separated."
+
+[[command]]
+label = "AD_Separated"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "instance-found"
+
+[[command]]
+label = "AD_Undetermined"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "a~d undetermined, from the Lean definition."
+
+[[command]]
+label = "CD_Identified"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "instance-found"
+note = "c~d undetermined, with CD_Separated."
+
+[[command]]
+label = "CD_Separated"
+kind = "run"
+scope = "for exactly 4 State, 4 Class"
+expected = "instance-found"
+
+[[command]]
+label = "CD_Undetermined"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "no-counterexample"
+note = "c~d undetermined, from the Lean definition."
+
+[[command]]
+label = "AD_IdentifiedInEveryAdmissible"
+kind = "check"
+scope = "for exactly 4 State, 4 Class"
+expected = "counterexample-found"
+note = "Negative control: a~d is not required."
