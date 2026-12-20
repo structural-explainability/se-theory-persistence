@@ -1,0 +1,32 @@
+% class_limit.problem
+%
+% The class-limit carrier of the Z3 and Alloy models:
+% {s0, s1, s2}, s0 and s1 asserted distinct, s1 and s2 asserted distinct.
+%
+% PS.DEF.AT_MOST_CLASSES: E is equality of values of a map into Fin k.
+% Here the map is cls, its values are Label nodes, and k is the number of
+% Label nodes, which a task bounds with a Refinery scope such as
+% `scope Label = 0..2.` The scope is the extra constraint Gamma of
+% SE.Persistence.Commitment.Interpretation: a claim about the individuals,
+% supplied from outside the commitments.
+
+problem class_limit.
+import commitments.
+
+class Label.
+pred cls(State s, Label l).
+
+% cls is a total function from states to labels.
+pred labeled(State s) <-> cls(s, _).
+error unlabeled(State s) <-> !labeled(s).
+error twoLabels(State s, Label l, Label m) <-> cls(s, l), cls(s, m), l != m.
+
+% E is exactly equality of labels.
+error identifiedApart(State x, State y, Label l) <-> E(x, y), cls(x, l), !cls(y, l).
+error sameLabelSeparated(State x, State y, Label l) <-> cls(x, l), cls(y, l), !E(x, y).
+
+State(s0). State(s1). State(s2).
+!exists(State::new).
+
+D(s0, s1).
+D(s1, s2).

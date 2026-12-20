@@ -1,0 +1,38 @@
+% observed_fork.problem
+%
+% Retrospective: evidence constrains the possible interpretations of an
+% observed transformation.
+%
+% A record shows two transitions out of one state, s0 -> s1 and s0 -> s2.
+% An observer's presentation gives s1 and s2 different values, so the pair
+% is a distinct-commitment (PS.DEF.SEPARATED_BY, SE.Persistence.Commitment.Observed).
+% The record does not say whether either transition preserved identity:
+% each same-commitment P(s0, s1), P(s0, s2) is unknown.
+%
+% Lean theorems (reference/persistence-theorems.toml):
+%   PS.THM.FORBIDDEN_OF_SEPARATED, PS.THM.NOT_DISTINCT_OF_FORK,
+%   PS.THM.FORK_BRANCH_FORBIDDEN, PS.THM.UNDETERMINED_IFF
+%
+% The carrier is closed: every state in the record exists, and no other does.
+% Paired with planned_fork.problem.
+
+problem observed_fork.
+import commitments.
+
+% The observed transitions. A same-commitment must lie on one.
+pred Step(State x, State y).
+default !Step(*, *).
+error preservedWithoutStep(State x, State y) <-> P(x, y), !Step(x, y).
+
+State(s0). State(s1). State(s2).
+!exists(State::new).
+
+Step(s0, s1).
+Step(s0, s2).
+
+% Observation: the presentation separates s1 and s2.
+D(s1, s2).
+
+% Not recorded: whether each transition preserved identity.
+?P(s0, s1).
+?P(s0, s2).

@@ -1,0 +1,14 @@
+% forced_distinction.problem
+%
+% The forced-distinction carrier of the Z3 and Alloy models:
+% {a, b, c, d}, a and b asserted same, b and c asserted distinct.
+% The carrier is closed, so generation searches every relation E on it.
+
+problem forced_distinction.
+import commitments.
+
+State(a). State(b). State(c). State(d).
+!exists(State::new).
+
+P(a, b).
+D(b, c).

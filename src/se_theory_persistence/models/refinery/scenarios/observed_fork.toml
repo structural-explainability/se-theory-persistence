@@ -1,0 +1,83 @@
+schema = "se-refinery-scenario-1"
+id = "persistence-observed-fork-retrospective"
+question = "Retrospective: given a record of two transitions out of s0 and an observer who separates their targets, which interpretations of the observed transformation are admissible, and which Lean judgments decide them?"
+lean = [
+  "PS.DEF.SEPARATED_BY",
+  "PS.THM.FORBIDDEN_OF_SEPARATED",
+  "PS.THM.NOT_DISTINCT_OF_FORK",
+  "PS.THM.FORK_BRANCH_FORBIDDEN",
+  "PS.THM.UNDETERMINED_IFF",
+]
+problem = "../observed_fork.problem"
+limitations = "Closed carrier of the three recorded states. The unknown same-commitments are completed by the generator; Lean's statuses are defined for a given body of commitments, so judgments here are read on completions (see README). Generation results are the generator's report for this carrier, not proofs."
+
+[[task]]
+label = "evidence"
+kind = "propagate"
+expected = "consistent"
+note = "The observed separation alone forbids s1~s2; nothing else is decided."
+
+[task.values]
+"E(s1, s2)" = "false"
+"P(s0, s1)" = "unknown"
+"P(s0, s2)" = "unknown"
+"E(s0, s1)" = "unknown"
+"E(s0, s2)" = "unknown"
+
+[[task]]
+label = "some-interpretation"
+kind = "generate"
+requires = "evidence"
+expected = "success"
+
+[[task]]
+label = "both-preserving"
+kind = "generate"
+requires = "some-interpretation"
+statements = ["P(s0, s1).", "P(s0, s2)."]
+expected = "unsatisfiable"
+note = "PS.THM.NOT_DISTINCT_OF_FORK: both branches cannot be read as preserving when their targets are separated."
+
+[[task]]
+label = "first-preserving"
+kind = "generate"
+requires = "some-interpretation"
+statements = ["P(s0, s1)."]
+expected = "success"
+
+[[task]]
+label = "second-preserving"
+kind = "generate"
+requires = "some-interpretation"
+statements = ["P(s0, s2)."]
+expected = "success"
+note = "With first-preserving: which branch continues is not decided by the evidence."
+
+[[task]]
+label = "neither-preserving"
+kind = "generate"
+requires = "some-interpretation"
+statements = ["!P(s0, s1).", "!P(s0, s2)."]
+expected = "success"
+note = "Neither transition preserving is also admissible (SE.Persistence.Commitment.Branching)."
+
+[[task]]
+label = "first-preserving-propagated"
+kind = "propagate"
+statements = ["P(s0, s1)."]
+expected = "consistent"
+note = "PS.THM.FORK_BRANCH_FORBIDDEN lands on E(s0, s2). Prediction: the candidate commitment P(s0, s2) stays unknown, because error predicates are checked, not propagated; generation (both-preserving) decides it."
+
+[task.values]
+"E(s0, s1)" = "true"
+"E(s0, s2)" = "false"
+"P(s0, s2)" = "unknown"
+
+[[task]]
+label = "all-interpretations"
+kind = "generate"
+requires = "some-interpretation"
+solutions = 20
+solution_count = 5
+expected = "success"
+note = "Predicted by counting (P, E) pairs: neither preserving with 3 admissible E ({s0}{s1}{s2}, {s0,s1}{s2}, {s0,s2}{s1}); first only with 1; second only with 1."

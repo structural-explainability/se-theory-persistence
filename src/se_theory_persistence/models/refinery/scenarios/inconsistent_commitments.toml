@@ -1,0 +1,33 @@
+schema = "se-refinery-scenario-1"
+id = "persistence-inconsistent-commitments-four-valued"
+question = "When commitments are inconsistent, where does Refinery's four-valued propagation place the contradiction, and how does that compare with Lean's Forbidden, which then holds for every pair?"
+lean = [
+  "PS.DEF.CONSISTENT",
+  "PS.DEF.FORBIDDEN",
+  "PS.THM.CONSISTENT_IFF_EXISTS_ADMISSIBLE",
+  "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+  "PS.THM.NOT_REQUIRED_AND_FORBIDDEN",
+]
+problem = "../inconsistent_commitments.problem"
+limitations = "Closed carrier of exactly four states. The error placement is a property of Refinery's propagation with these rules, not a theorem of the theory. Statuses are not interpreted here: every task that reads a status would presuppose consistency (see README)."
+
+[[task]]
+label = "contradiction-by-propagation"
+kind = "propagate"
+expected = "inconsistent"
+note = "Prediction: error on every pair inside the generated class {a, b, c}, including reflexive pairs; pairs with d are untouched. Lean's Forbidden holds for a~d too, and for a~b, which is also Required."
+
+[task.values]
+"E(a, c)" = "error"
+"E(a, b)" = "error"
+"E(b, c)" = "error"
+"E(a, a)" = "error"
+"E(b, b)" = "error"
+"E(a, d)" = "unknown"
+"E(d, d)" = "true"
+
+[[task]]
+label = "no-admissible-relation"
+kind = "generate"
+expected = "unsatisfiable"
+note = "PS.THM.CONSISTENT_IFF_EXISTS_ADMISSIBLE: no admissible relation exists."

@@ -1,0 +1,69 @@
+schema = "se-refinery-scenario-1"
+id = "persistence-planned-fork-prospective"
+question = "Prospective: for a proposed fork whose successors must stay distinguishable and whose origin must continue, which realizations are possible, and do the judgments of the retrospective case transfer unchanged?"
+lean = [
+  "PS.DEF.ADMISSIBLE_UNDER",
+  "PS.DEF.FORCED_SAME",
+  "PS.DEF.FORCED_DISTINCT",
+  "PS.DEF.OPEN_UNDER",
+  "PS.THM.FORBIDDEN_IMP_FORCED_DISTINCT",
+  "PS.THM.NOT_DISTINCT_OF_FORK",
+]
+problem = "../planned_fork.problem"
+limitations = "Closed carrier: realizations in which both named successors exist. The distinct-commitment and the continuation constraint are requirements of the proposal; the theory takes them as given and says nothing about whether they are warranted. Generation results are the generator's report for this carrier, not proofs."
+
+[[task]]
+label = "proposal"
+kind = "propagate"
+expected = "consistent"
+
+[task.values]
+"E(n1, n2)" = "false"
+"E(s0, n1)" = "unknown"
+"E(s0, n2)" = "unknown"
+
+[[task]]
+label = "realizable"
+kind = "generate"
+requires = "proposal"
+expected = "success"
+
+[[task]]
+label = "both-preserving"
+kind = "generate"
+requires = "realizable"
+statements = ["P(s0, n1).", "P(s0, n2)."]
+expected = "unsatisfiable"
+note = "Same judgment as observed_fork both-preserving (PS.THM.NOT_DISTINCT_OF_FORK)."
+
+[[task]]
+label = "continues-as-n1"
+kind = "generate"
+requires = "realizable"
+statements = ["E(s0, n1)."]
+expected = "success"
+
+[[task]]
+label = "continues-as-n2"
+kind = "generate"
+requires = "realizable"
+statements = ["E(s0, n2)."]
+expected = "success"
+note = "With continues-as-n1: s0~n1 is open under the continuation constraint (PS.DEF.OPEN_UNDER)."
+
+[[task]]
+label = "continues-as-neither"
+kind = "generate"
+requires = "realizable"
+statements = ["!E(s0, n1).", "!E(s0, n2)."]
+expected = "unsatisfiable"
+note = "The one difference from the retrospective case: the continuation requirement (Gamma) removes the realization in which neither successor continues s0."
+
+[[task]]
+label = "all-realizations"
+kind = "generate"
+requires = "realizable"
+solutions = 20
+solution_count = 4
+expected = "success"
+note = "Predicted by counting (P, E) pairs: E is {s0,n1}{n2} or {s0,n2}{n1}; for each, P may assert the continuing step or leave it unasserted, since the constraint is on E, not P."

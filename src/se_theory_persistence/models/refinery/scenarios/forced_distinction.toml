@@ -1,0 +1,101 @@
+schema = "se-refinery-scenario-1"
+id = "persistence-forced-distinction-four-valued"
+question = "On consistent commitments, does the four-valued propagation of the equivalence laws assign exactly Lean's statuses (true = Required, false = Forbidden, unknown = Undetermined), and does generation over admissible relations agree pair by pair?"
+lean = [
+  "PS.DEF.REQUIRED",
+  "PS.DEF.FORBIDDEN",
+  "PS.DEF.UNDETERMINED",
+  "PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE",
+  "PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE",
+  "PS.THM.UNDETERMINED_IFF",
+  "PS.THM.FORBIDDEN_OF_REQUIRED_OF_DISTINCT",
+]
+problem = "../forced_distinction.problem"
+limitations = "Closed carrier of exactly four states: generation results are for this carrier only and are the generator's report, not a proof. Agreement between propagation and generation on one carrier is evidence for the coincidence theorems, not a proof of them. The propagation rules are sound consequences of admissibility; their completeness for Generated and Forbidden is what the propagate task tests."
+
+[[task]]
+label = "statuses-by-propagation"
+kind = "propagate"
+expected = "consistent"
+note = "Syntactic reading: the closure that defines Generated, and distinction transferred along identities, which defines Forbidden."
+
+[task.values]
+"E(a, b)" = "true"
+"E(b, a)" = "true"
+"E(d, d)" = "true"
+"E(b, c)" = "false"
+"E(c, b)" = "false"
+"E(a, c)" = "false"
+"E(c, a)" = "false"
+"E(a, d)" = "unknown"
+"E(b, d)" = "unknown"
+"E(c, d)" = "unknown"
+
+[[task]]
+label = "admissible-exists"
+kind = "generate"
+requires = "statuses-by-propagation"
+expected = "success"
+note = "PS.THM.CONSISTENT_IFF_EXISTS_ADMISSIBLE: consistency is checked before any status is read."
+
+[[task]]
+label = "ab-separated"
+kind = "generate"
+requires = "admissible-exists"
+statements = ["!E(a, b)."]
+expected = "unsatisfiable"
+note = "Required, read semantically: no admissible relation separates a and b."
+
+[[task]]
+label = "ac-identified"
+kind = "generate"
+requires = "admissible-exists"
+statements = ["E(a, c)."]
+expected = "unsatisfiable"
+note = "Forbidden, read semantically. Nobody asserted a and c distinct (PS.THM.FORBIDDEN_OF_REQUIRED_OF_DISTINCT)."
+
+[[task]]
+label = "ad-identified"
+kind = "generate"
+requires = "admissible-exists"
+statements = ["E(a, d)."]
+expected = "success"
+
+[[task]]
+label = "ad-separated"
+kind = "generate"
+requires = "admissible-exists"
+statements = ["!E(a, d)."]
+expected = "success"
+note = "With ad-identified: a~d is undetermined (PS.THM.UNDETERMINED_IFF)."
+
+[[task]]
+label = "cd-identified"
+kind = "generate"
+requires = "admissible-exists"
+statements = ["E(c, d)."]
+expected = "success"
+
+[[task]]
+label = "cd-separated"
+kind = "generate"
+requires = "admissible-exists"
+statements = ["!E(c, d)."]
+expected = "success"
+
+[[task]]
+label = "ad-cd-jointly-identified"
+kind = "generate"
+requires = "admissible-exists"
+statements = ["E(a, d).", "E(c, d)."]
+expected = "unsatisfiable"
+note = "Each pair is undetermined, but not both can be identified: pairwise statuses do not compose (as in the Alloy model)."
+
+[[task]]
+label = "all-admissible-relations"
+kind = "generate"
+requires = "admissible-exists"
+solutions = 10
+solution_count = 3
+expected = "success"
+note = "Predicted by counting: with a~b merged and b, c apart, the admissible relations are the partitions of {ab, c, d} keeping ab and c apart: {ab}{c}{d}, {ab,d}{c}, {ab}{c,d}."

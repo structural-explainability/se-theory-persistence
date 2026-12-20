@@ -1,0 +1,15 @@
+% inconsistent_commitments.problem
+%
+% The inconsistent-commitments carrier of the Z3 and Alloy models:
+% {a, b, c, d}, a~b and b~c asserted same, a and c asserted distinct.
+% The carrier is closed.
+
+problem inconsistent_commitments.
+import commitments.
+
+State(a). State(b). State(c). State(d).
+!exists(State::new).
+
+P(a, b).
+P(b, c).
+D(a, c).

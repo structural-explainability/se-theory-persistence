@@ -1,0 +1,29 @@
+% planned_intermediate.problem
+%
+% Prospective with an open carrier: a proposed transformation through a
+% state that may never come to exist.
+%
+% The proposal routes a through an intermediate state m to b, asserting
+% a ~ m and m ~ b as same-commitments. Whether m will exist is open:
+% m is a Refinery multi-object with unknown existence and at most one node.
+%
+% With m present, a and b are generated-identical (PS.DEF.REQUIRED,
+% PS.THM.REQUIRED_MONO). Without m, no commitment relates a and b.
+% The Lean carrier C is a fixed type, so the theory has no judgment that
+% depends on whether a state exists. The tasks show what Refinery's
+% existence-aware semantics derives here; see README "Open Questions".
+%
+% The retrospective counterpart is the same problem with exists(m)
+% asserted: once m is observed, the carrier is fixed.
+
+problem planned_intermediate.
+import commitments.
+
+multi m.
+State(a). State(b). State(m).
+?exists(m).
+equals(m, m).
+!exists(State::new).
+
+P(a, m).
+P(m, b).

@@ -1,0 +1,71 @@
+schema = "se-refinery-scenario-1"
+id = "persistence-planned-intermediate-existence"
+question = "When a proposed transformation routes a through a state m that may never exist, how does the status of a~b depend on m's existence, and what does keeping a and b distinct imply about m?"
+lean = [
+  "PS.DEF.REQUIRED",
+  "PS.DEF.UNDETERMINED",
+  "PS.THM.REQUIRED_MONO",
+  "PS.THM.UNDETERMINED_IFF",
+]
+problem = "../planned_intermediate.problem"
+limitations = "One optional state with at most one node. Lean's carrier is a fixed type, so the theory's statuses apply to the carrier with m and to the carrier without m separately; the existence-dependent readings below are Refinery's, not the theory's. Generation results are the generator's report, not proofs."
+
+[[task]]
+label = "proposal"
+kind = "propagate"
+expected = "consistent"
+note = "Prediction: a~m holds if m exists, but transitivity is not applied through a state that may not exist, so a~b stays unknown."
+
+[task.values]
+"exists(m)" = "unknown"
+"E(a, m)" = "true"
+"E(a, b)" = "unknown"
+
+[[task]]
+label = "realizable"
+kind = "generate"
+requires = "proposal"
+expected = "success"
+
+[[task]]
+label = "observed-m"
+kind = "propagate"
+statements = ["exists(m)."]
+expected = "consistent"
+note = "Retrospective counterpart: once m is observed the carrier is fixed and a~b is Required (generated through m)."
+
+[task.values]
+"E(a, b)" = "true"
+
+[[task]]
+label = "observed-m-separated"
+kind = "generate"
+requires = "realizable"
+statements = ["exists(m).", "!E(a, b)."]
+expected = "unsatisfiable"
+note = "Required, read semantically, on the carrier with m."
+
+[[task]]
+label = "keep-apart"
+kind = "propagate"
+statements = ["!E(a, b)."]
+expected = "consistent"
+note = "Prediction: requiring a and b to stay distinct propagates that m must not exist. The theory has no counterpart to this inference."
+
+[task.values]
+"exists(m)" = "false"
+
+[[task]]
+label = "without-m-identified"
+kind = "generate"
+requires = "realizable"
+statements = ["!exists(m).", "E(a, b)."]
+expected = "success"
+
+[[task]]
+label = "without-m-separated"
+kind = "generate"
+requires = "realizable"
+statements = ["!exists(m).", "!E(a, b)."]
+expected = "success"
+note = "With without-m-identified: on the carrier without m, a~b is undetermined."

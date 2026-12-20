@@ -1,0 +1,63 @@
+% commitments.refinery
+%
+% Shared Refinery module: identity commitments over a finite carrier.
+% Imported by the problems in this folder (`import commitments.`).
+%
+% Lean definitions (reference/persistence-predicates.toml):
+%   PS.DEF.ADMISSIBLE, PS.DEF.CONSISTENT, PS.DEF.REQUIRED,
+%   PS.DEF.FORBIDDEN, PS.DEF.UNDETERMINED
+%
+% Interpretation:
+%   State   an element of the carrier.
+%   P       same-commitments: pairs asserted identical.
+%   D       distinct-commitments: pairs asserted distinct.
+%   E       a candidate identity relation, left unknown for Refinery to complete.
+%
+% Two encodings of the same Lean definitions, kept apart on purpose:
+%
+% 1. Error predicates state PS.DEF.ADMISSIBLE. A generated model has no
+%    error match, so every generated E is an admissible relation.
+%    Generation therefore reads statuses semantically, as in
+%    PS.THM.REQUIRED_IFF_ALL_ADMISSIBLE and PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE.
+%
+% 2. Propagation rules state the equivalence laws as forward inferences:
+%    the closure that defines Generated, and the transfer of a distinction
+%    along identities, which is how Forbidden is defined. Each rule is sound
+%    for every admissible E. Propagation therefore reads statuses
+%    syntactically, as Lean's definitions do.
+%
+% Lean source is authoritative. Both encodings are written from the Lean
+% definitions; a misreading shared with the Alloy module or the Z3 encoding
+% would not show up as a disagreement between them (SR-003).
+
+module commitments.
+
+class State.
+
+pred P(State x, State y).
+pred D(State x, State y).
+pred E(State x, State y).
+
+% Commitments are closed unless a problem says otherwise.
+default !P(*, *).
+default !D(*, *).
+
+% PS.DEF.ADMISSIBLE: E is an equivalence relation containing P and no pair of D.
+error notReflexive(State x) <-> !E(x, x).
+error notSymmetric(State x, State y) <-> E(x, y), !E(y, x).
+error notTransitive(State x, State y, State z) <-> E(x, y), E(y, z), !E(x, z).
+error sameNotIdentified(State x, State y) <-> P(x, y), !E(x, y).
+error distinctIdentified(State x, State y) <-> D(x, y), E(x, y).
+
+% Generated identity (PS.DEF.REQUIRED): the least equivalence containing P.
+propagation rule reflexive(State x) ==> E(x, x).
+propagation rule same(State x, State y) <-> must P(x, y) ==> E(x, y).
+propagation rule symmetric(State x, State y) <-> must E(x, y) ==> E(y, x).
+propagation rule transitive(State x, State y, State z) <->
+    must E(x, y), must E(y, z) ==> E(x, z).
+
+% Forced distinctions (PS.DEF.FORBIDDEN): a distinction transfers along identities.
+propagation rule distinct(State x, State y) <-> must D(x, y) ==> !E(x, y).
+propagation rule separate(State x, State y, State z) <->
+    must E(x, y), must !E(y, z) ==> !E(x, z).
+propagation rule separateSymmetric(State x, State y) <-> must !E(x, y) ==> !E(y, x).

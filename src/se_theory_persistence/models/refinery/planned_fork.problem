@@ -1,0 +1,48 @@
+% planned_fork.problem
+%
+% Prospective: assumptions constrain the possible realizations of a
+% proposed transformation.
+%
+% A proposal creates two successors of s0, n1 and n2.
+% Requirement: the successors stay distinguishable, so n1 and n2 are a
+% distinct-commitment. It comes from the proposal, not from observation.
+% Requirement: s0 continues as one of its successors. This is a constraint
+% on the identity relation itself, the Gamma of PS.DEF.ADMISSIBLE_UNDER
+% (SE.Persistence.Commitment.Interpretation), not a commitment.
+% The proposal does not say which successor continues s0.
+%
+% Lean definitions and theorems:
+%   PS.DEF.ADMISSIBLE_UNDER, PS.DEF.FORCED_SAME, PS.DEF.FORCED_DISTINCT,
+%   PS.DEF.OPEN_UNDER, PS.THM.FORBIDDEN_IMP_FORCED_DISTINCT,
+%   PS.THM.NOT_DISTINCT_OF_FORK
+%
+% The successors are named and the carrier is closed: this asks about
+% realizations in which both successors exist.
+% Paired with observed_fork.problem.
+
+problem planned_fork.
+import commitments.
+
+pred Step(State x, State y).
+default !Step(*, *).
+error preservedWithoutStep(State x, State y) <-> P(x, y), !Step(x, y).
+
+State(s0). State(n1). State(n2).
+!exists(State::new).
+
+Step(s0, n1).
+Step(s0, n2).
+
+% Requirement: the successors stay distinguishable.
+D(n1, n2).
+
+% Requirement (Gamma): the origin continues as some successor.
+pred Origin(State x).
+default !Origin(*).
+Origin(s0).
+pred continues(State x) <-> Step(x, y), E(x, y).
+error discontinued(State x) <-> Origin(x), !continues(x).
+
+% Not specified: which transition preserves identity.
+?P(s0, n1).
+?P(s0, n2).

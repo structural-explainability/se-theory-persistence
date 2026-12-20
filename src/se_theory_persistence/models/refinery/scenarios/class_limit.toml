@@ -1,0 +1,75 @@
+schema = "se-refinery-scenario-1"
+id = "persistence-class-limit-propagation-gap"
+question = "With at most two classes, s0 and s2 are forced same though not required. Does propagation of the equivalence laws, even with Refinery's scope reasoning, leave s0~s2 unknown, so that unknown after propagation does not mean open under the constraint?"
+lean = [
+  "PS.DEF.AT_MOST_CLASSES",
+  "PS.DEF.FORCED_SAME",
+  "PS.DEF.OPEN_UNDER",
+  "PS.THM.PATH_DISTINCT_FORCED_SAME",
+  "PS.THM.PATH_DISTINCT_NOT_REQUIRED",
+  "PS.THM.REQUIRED_IMP_FORCED_SAME",
+]
+problem = "../class_limit.problem"
+limitations = "Closed carrier of exactly three states; the class limit is a Refinery scope on Label nodes. Scope 0..3 imposes no limit because there are only three states. The solution count is up to Refinery's state equivalence, under which relabeling anonymous Label nodes may count once."
+
+[[task]]
+label = "laws-only"
+kind = "propagate"
+expected = "consistent"
+
+[task.values]
+"E(s0, s1)" = "false"
+"E(s1, s2)" = "false"
+"E(s0, s2)" = "unknown"
+
+[[task]]
+label = "two-classes-propagated"
+kind = "propagate"
+statements = ["scope Label = 0..2."]
+expected = "consistent"
+note = "Prediction: the scope does not let propagation decide s0~s2; the parity argument of PS.THM.TWO_CLASSES_EVEN_FORCES_SAME is not a propagation."
+
+[task.values]
+"E(s0, s2)" = "unknown"
+
+[[task]]
+label = "two-classes-exist"
+kind = "generate"
+requires = "laws-only"
+statements = ["scope Label = 0..2."]
+expected = "success"
+note = "PS.DEF.ADMITS_CLASSES with k = 2 holds, so the constraint is consistent with the commitments."
+
+[[task]]
+label = "two-classes-separated"
+kind = "generate"
+requires = "two-classes-exist"
+statements = ["scope Label = 0..2.", "!E(s0, s2)."]
+expected = "unsatisfiable"
+note = "PS.THM.PATH_DISTINCT_FORCED_SAME: forced same under AtMostClasses 2."
+
+[[task]]
+label = "two-classes-interpretations"
+kind = "generate"
+requires = "two-classes-exist"
+statements = ["scope Label = 0..2."]
+solutions = 10
+solution_count = 1
+expected = "success"
+note = "Prediction: one interpretation, {s0, s2}{s1}, counted once if relabeling is identified by Refinery."
+
+[[task]]
+label = "unlimited-separated"
+kind = "generate"
+requires = "laws-only"
+statements = ["scope Label = 0..3.", "!E(s0, s2)."]
+expected = "success"
+note = "PS.THM.PATH_DISTINCT_NOT_REQUIRED: without the limit, s0 and s2 may be separated."
+
+[[task]]
+label = "unlimited-identified"
+kind = "generate"
+requires = "laws-only"
+statements = ["scope Label = 0..3.", "E(s0, s2)."]
+expected = "success"
+note = "With unlimited-separated: open without the constraint."

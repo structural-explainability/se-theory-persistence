@@ -11,6 +11,34 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- **Refinery models** (`src/se_theory_persistence/models/refinery/`): partial models
+  checked by se-formal-model-kit-java 0.2.0 or later (needs Java 25 or
+  later). Expected outcomes were written before the first run;
+  every task was observed as predicted.
+  - **Experiment 03, status as four-valued propagation.** On the forced-distinction
+    carrier, propagation of the equivalence laws gives `true` exactly for Required,
+    `false` for Forbidden, and `unknown` for Undetermined, and generation over
+    admissible relations agrees pair by pair (3 admissible relations).
+    Under inconsistent commitments, Refinery's `error` is confined to the
+    contradicted class, while Lean's Forbidden holds for every pair.
+    Under a two-class limit, propagation leaves s0~s2 `unknown` although
+    generation shows it forced same: `unknown` is not `OpenUnder`.
+  - **Experiment 04, retrospective and prospective.** A recorded fork (unknown
+    same-commitments, observer separation) and a proposed fork (required
+    distinction, continuation requirement as Gamma) are decided by the same
+    judgments; the only difference comes from Gamma. A proposal routed through
+    a state that may never exist shows statuses that depend on existence,
+    which Persistence, with a fixed carrier, cannot state
+    (se-theory-individuation states them through eligible domains).
+  - Open questions for review: localized inconsistency, warrant of proposed
+    commitments, and completeness of the propagation rules as a possible Lean
+    statement. Existence-relative status is closed as a theory gap: it is
+    expressible through se-theory-individuation's `IND.DEF.WITHIN` (theoretical
+    finding), supported by that repository's Refinery models (computational
+    evidence); only its placement remains open.
+
 ---
 
 ## [0.7.0] - 2026-12-19
