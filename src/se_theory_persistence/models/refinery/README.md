@@ -202,8 +202,8 @@ What this theory cannot state is the last row:
 an inference from a requirement on existing states to the non-existence of a planned one,
 and more generally a status that depends on which states exist.
 `C` is a fixed type in every Persistence definition.
-se-theory-individuation states such statuses through eligible domains (`IND.DEF.WITHIN`);
-see Open Questions.
+By design: se-theory-individuation states such statuses through eligible domains
+(`IND.DEF.WITHIN`), and domain eligibility is its responsibility (Open Questions, item 2).
 
 ## Limitations
 
@@ -234,7 +234,7 @@ For review; nothing here changes a Lean definition.
    scientifically needed, for example to say which records an audit should revisit?
    `PS.THM.EXISTS_GENERATOR_WITNESS` already pins a disagreement between two bodies
    of commitments to one pair; a counterpart for inconsistency is not stated.
-2. **Existence-relative status: closed as a theory gap; placement open.**
+2. **Existence-relative status: resolved.**
    Prospective reasoning needs statuses relative to which states come to exist,
    and Persistence has none, because `C` is fixed.
    - *Theoretical finding:* the condition is expressible in the existing SE theories,
@@ -244,9 +244,13 @@ For review; nothing here changes a Lean definition.
    - *Computational evidence:* the Individuation Refinery models reproduce the
      `planned_intermediate` pattern in those terms; all ten tasks were observed
      as predicted. Bounded evidence, not proof.
-   - *Consequence:* this is not a gap in the theories. The question left is only
-     whether Persistence itself should state existence-relative statuses,
-     or leave them to individuation, where the choice of domain is made.
+   - *Consequence:* resolved through `IND.DEF.WITHIN`. Domain eligibility remains
+     the responsibility of Individuation, which determines which entities are
+     eligible to participate in the domain; Persistence retains its fixed-carrier
+     semantics and determines what identity commitments are warranted within a
+     given domain. Keeping the responsibilities separate preserves the generality
+     and composability of both theories, and no demonstrated need calls for an
+     additional Lean definition in Persistence.
 3. **Warrant of commitments.** The judgments transfer unchanged between observed
    and proposed transformations because they depend only on `(P, D)` and Gamma.
    Whether a proposed distinct-commitment should be treated like an observed one

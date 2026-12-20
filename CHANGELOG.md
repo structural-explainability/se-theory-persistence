@@ -34,10 +34,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
     (se-theory-individuation states them through eligible domains).
   - Open questions for review: localized inconsistency, warrant of proposed
     commitments, and completeness of the propagation rules as a possible Lean
-    statement. Existence-relative status is closed as a theory gap: it is
-    expressible through se-theory-individuation's `IND.DEF.WITHIN` (theoretical
-    finding), supported by that repository's Refinery models (computational
-    evidence); only its placement remains open.
+    statement. Existence-relative status is resolved through
+    se-theory-individuation's `IND.DEF.WITHIN` (theoretical finding), supported
+    by that repository's Refinery models (computational evidence). Domain
+    eligibility remains the responsibility of Individuation; Persistence retains
+    its fixed-carrier semantics.
 
 ---
 
