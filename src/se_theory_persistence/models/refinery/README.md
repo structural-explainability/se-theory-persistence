@@ -54,6 +54,7 @@ Refinery support requires se-formal-model-kit-java 0.2.0 or later.
 | [commitments.refinery](commitments.refinery) | Shared module: `P`, `D`, `E`; admissibility as error predicates; the equivalence laws as propagation rules. Declares no nodes. |
 | [forced_distinction.problem](forced_distinction.problem) | Carrier {a, b, c, d}; a~b asserted same, b and c asserted distinct. |
 | [inconsistent_commitments.problem](inconsistent_commitments.problem) | Carrier {a, b, c, d}; a~b and b~c asserted same, a and c asserted distinct. |
+| [localized_contradiction.problem](localized_contradiction.problem) | Carrier {s0, s1, s2, s3, s4}; a contradicted generated class beside an unaffected one, with a distinction transferred out of the contradicted class. |
 | [class_limit.problem](class_limit.problem) | Carrier {s0, s1, s2}; s0, s1 and s1, s2 asserted distinct; class labels with a scope. |
 | [observed_fork.problem](observed_fork.problem) | Retrospective: a recorded fork whose targets an observer separates; which transitions preserved identity is unknown. |
 | [planned_fork.problem](planned_fork.problem) | Prospective: a proposed fork whose successors must stay distinct and whose origin must continue. |
@@ -77,19 +78,22 @@ Error predicates state `PS.DEF.ADMISSIBLE`, so every generated `E` is admissible
 Propagation rules state the closure that defines `Generated`
 and the transfer of a distinction along identities that defines `Forbidden`.
 Each rule is sound for every admissible relation.
-Whether together they are complete is what Experiment 03 tests.
+Whether together they are complete was first tested in Experiment 03;
+for the mathematical closure it is now proved (Open Questions, item 4).
 
 ## Experiments
 
 Expected outcomes were written into the scenario files before the first run.
 Two expectations were informed by prototype runs while the kit was being built:
 the forced-distinction statuses (Experiment 03) and the placement of `error`
-under inconsistency (Experiment 03b). All others were predicted without a prior run.
+under inconsistency (Experiment 03b). The `localized_contradiction` expectations were
+derived from `PS.THM.GENERATED_AND_TRANSFERRED_DISTINCT_IFF` after that observation.
+All others were predicted without a prior run.
 Every task was observed as predicted.
 
 | Experiment | Question | Scenarios |
 | ---------- | -------- | --------- |
-| 03. Status as four-valued propagation | Do propagation and generation each reproduce Lean's statuses, and agree? | `forced_distinction`, `inconsistent_commitments`, `class_limit` |
+| 03. Status as four-valued propagation | Do propagation and generation each reproduce Lean's statuses, and agree? | `forced_distinction`, `inconsistent_commitments`, `localized_contradiction`, `class_limit` |
 | 04. Retrospective and prospective | Do the same judgments decide an observed and a proposed transformation? | `observed_fork`, `planned_fork`, `planned_intermediate` |
 
 (Experiments 01 and 02 are the Z3 and Alloy experiments; see `../alloy/README.md`.)
@@ -127,7 +131,27 @@ So `error` corresponds to "Required and Forbidden" only inside the contradicted 
 Refinery's Belnap semantics localizes a contradiction; the theory's `Forbidden` does not.
 Neither is wrong: Lean's definition is chosen to coincide with the semantic reading
 (`PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE` holds without consistency, vacuously).
-The difference is recorded under Open Questions.
+The local notion is now defined and proved in Lean (Open Questions, item 1):
+`PS.THM.FORBIDDEN_IFF_CONTRADICTION_OR_TRANSFERRED_DISTINCT` splits `Forbidden`
+into a global contradiction disjunct and the closure's transferred distinctions,
+and `PS.THM.GENERATED_AND_TRANSFERRED_DISTINCT_IFF` places the overlap
+exactly inside contradicted classes.
+
+**Localized contradiction** (five states; s0~s1~s2 generated, s3~s4 generated,
+s0 and s2 asserted distinct, s0 and s3 asserted distinct).
+
+| Pairs | Lean (`SETest.Persistence.Closure`) | Propagation |
+| ----- | ----------------------------------- | ----------- |
+| s0~s2, s1~s2, s0~s0, s1~s1 | generated and transferred distinct (class {s0, s1, s2} contradicted) | `error` |
+| s3~s4, s3~s3, s4~s4 | generated, not transferred distinct, yet `Forbidden` (global) | `true` |
+| s0~s3, s1~s4, s2~s4 | transferred distinct, not generated | `false` |
+
+Propagation reports `inconsistent` and generation `unsatisfiable`, as predicted.
+All ten values were written before the run from the localization theorem; all matched.
+The class {s3, s4} is untouched by the contradiction, and the distinction s0~s3
+is transferred out of the contradicted class to s1~s4 and s2~s4.
+The scenario uses the same rule module as the others, so it is evidence
+about the encoding on a new carrier, not independent evidence for the theorem.
 
 **Class limit.**
 With the equivalence laws alone, s0~s2 is `unknown`.
@@ -211,7 +235,8 @@ By design: se-theory-individuation states such statuses through eligible domains
   `unsatisfiable` is the generator's report within the problem's scopes, not a proof.
   Lean remains authoritative (SR-003).
 - Agreement of propagation and generation on one carrier is evidence for the coincidence theorems;
-  the completeness of the propagation rules is shown only on the carriers here.
+  the completeness of the mathematical closure is proved in Lean (Open Questions, item 4),
+  but that the Refinery rules compute it is shown only on the carriers here.
 - Solution counts are up to Refinery's state equivalence. They matched counts made by hand;
   they are not a proof that no other model exists.
 - The module was written from the same Lean definitions as the Alloy module and the Z3 encoding.
@@ -228,12 +253,11 @@ By design: se-theory-individuation states such statuses through eligible domains
 
 For review; nothing here changes a Lean definition.
 
-1. **Localized inconsistency.** Under inconsistent commitments Lean's `Forbidden`
-   holds for every pair, while Refinery's `error` marks only the contradicted class.
-   Is a localized notion (the pairs a contradiction actually implicates)
-   scientifically needed, for example to say which records an audit should revisit?
-   `PS.THM.EXISTS_GENERATOR_WITNESS` already pins a disagreement between two bodies
-   of commitments to one pair; a counterpart for inconsistency is not stated.
+1. **Localized inconsistency: defined and proved.**
+   `PS.DEF.CONTRADICTED` (in `SE.Persistence.Commitment.Closure`) marks a generated class that contains a pair asserted distinct.
+   `PS.THM.GENERATED_AND_TRANSFERRED_DISTINCT_IFF` proves that the pairs the closure both identifies and separates are exactly the pairs inside contradicted classes.
+   The `localized_contradiction` scenario observes the same placement of `error` on a new carrier (bounded evidence for the encoding, not for the theorem).
+   Whether audits need this local notion in practice remains an interpretation question.
 2. **Existence-relative status: resolved.**
    Prospective reasoning needs statuses relative to which states come to exist,
    and Persistence has none, because `C` is fixed.
@@ -256,7 +280,6 @@ For review; nothing here changes a Lean definition.
    Whether a proposed distinct-commitment should be treated like an observed one
    is a scientific assumption outside the theory (`SE.Persistence.Commitment.Observed`
    already states that it adds no hypothesis about warrant).
-4. **Completeness of the propagation rules.** On the carriers here the rules compute
-   `Generated` and `Forbidden` exactly. A Lean statement that their least fixpoint is
-   `(Generated P, Forbidden P D)` on consistent commitments would turn this observation
-   into a theorem; it is close to the existing definitions but is not stated.
+4. **Completeness of the propagation rules: proved for the mathematical closure.**
+   `PS.THM.FORBIDDEN_IFF_TRANSFERRED_DISTINCT_OF_CONSISTENT` proves that, under consistent commitments, the closure decides exactly the forbidden pairs; `PS.THM.FORBIDDEN_IFF_CONTRADICTION_OR_TRANSFERRED_DISTINCT` shows why consistency is needed.
+   That Refinery computes this closure remains a separate claim, supported only by bounded computational evidence.

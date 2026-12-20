@@ -13,6 +13,15 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
+- **Commitment closure and localized contradiction** (`SE.Persistence.Commitment.Closure`):
+  `TransferredDistinct` (`PS.DEF.TRANSFERRED_DISTINCT`) and `Contradicted` (`PS.DEF.CONTRADICTED`), with
+  `generated_extend_iff`, `forbidden_iff_contradiction_or_transferredDistinct` (constructive) and its classical form,
+  `forbidden_of_transferredDistinct`, `forbidden_iff_transferredDistinct_of_consistent`, `forbidden_of_contradiction`,
+  `forbidden_of_not_consistent`, `not_consistent_iff_contradiction`, `Contradicted.of_generated`,
+  `consistent_iff_forall_not_contradicted`, `generated_and_transferredDistinct_iff`, and `pathDistinct_open_by_closure`.
+  Existing definitions are unchanged. Finite examples in `SETest.Persistence.Closure`. A new Refinery scenario,
+  `localized_contradiction`, observed all ten values predicted from the localization theorem before it was run.
+
 - **Refinery models** (`src/se_theory_persistence/models/refinery/`): partial models
   checked by se-formal-model-kit-java 0.2.0 or later (needs Java 25 or
   later). Expected outcomes were written before the first run;

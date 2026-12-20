@@ -801,3 +801,123 @@ lean_symbol = "SE.Persistence.not_mem_of_forbidden_symm_trans"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Status"
 description = "Under consistent commitments, the forward direction of PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE holds for symmetric, transitive relations: reflexivity is not needed."
+
+[theorem.GeneratedExtendIff]
+order = 80
+id = "GeneratedExtendIff"
+cite_id = "PS.THM.GENERATED_EXTEND_IFF"
+name = "Adding one pair merges at most two generated classes"
+lean_symbol = "SE.Persistence.generated_extend_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "u and v are generated-identical after adding the pair (a, b) exactly when they were before, or one is generated-identical to a and the other to b."
+
+[theorem.NotConsistentIffContradiction]
+order = 81
+id = "NotConsistentIffContradiction"
+cite_id = "PS.THM.NOT_CONSISTENT_IFF_CONTRADICTION"
+name = "Inconsistency iff a generated distinct pair"
+lean_symbol = "SE.Persistence.not_consistent_iff_contradiction"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "The commitments are inconsistent exactly when some pair asserted distinct is generated-identical. The forward direction is classical."
+
+[theorem.ForbiddenIffContradictionOrTransferredDistinct]
+order = 82
+id = "ForbiddenIffContradictionOrTransferredDistinct"
+cite_id = "PS.THM.FORBIDDEN_IFF_CONTRADICTION_OR_TRANSFERRED_DISTINCT"
+name = "Forbidden iff a contradiction or a transferred distinction"
+lean_symbol = "SE.Persistence.forbidden_iff_contradiction_or_transferredDistinct"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "A pair is forbidden exactly when some pair asserted distinct is already generated-identical or the pair is a transferred distinction. Constructive; it organizes the other Forbidden results of the closure."
+
+[theorem.ForbiddenIffNotConsistentOrTransferredDistinct]
+order = 83
+id = "ForbiddenIffNotConsistentOrTransferredDistinct"
+cite_id = "PS.THM.FORBIDDEN_IFF_NOT_CONSISTENT_OR_TRANSFERRED_DISTINCT"
+name = "Forbidden iff inconsistent or a transferred distinction"
+lean_symbol = "SE.Persistence.forbidden_iff_not_consistent_or_transferredDistinct"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "A pair is forbidden exactly when the commitments are inconsistent or the pair is a transferred distinction. The classical form of PS.THM.FORBIDDEN_IFF_CONTRADICTION_OR_TRANSFERRED_DISTINCT."
+
+[theorem.ForbiddenOfTransferredDistinct]
+order = 84
+id = "ForbiddenOfTransferredDistinct"
+cite_id = "PS.THM.FORBIDDEN_OF_TRANSFERRED_DISTINCT"
+name = "A transferred distinction is forbidden"
+lean_symbol = "SE.Persistence.forbidden_of_transferredDistinct"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "Every transferred distinction is forbidden, with no hypothesis on the commitments. PS.THM.FORBIDDEN_OF_DISTINCT, PS.THM.FORBIDDEN_OF_REQUIRED_OF_DISTINCT, and PS.THM.FORK_BRANCH_FORBIDDEN are special cases."
+
+[theorem.ForbiddenIffTransferredDistinctOfConsistent]
+order = 85
+id = "ForbiddenIffTransferredDistinctOfConsistent"
+cite_id = "PS.THM.FORBIDDEN_IFF_TRANSFERRED_DISTINCT_OF_CONSISTENT"
+name = "Under consistency, forbidden iff a transferred distinction"
+lean_symbol = "SE.Persistence.forbidden_iff_transferredDistinct_of_consistent"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "Under consistent commitments, a pair is forbidden exactly when it is a transferred distinction: the commitment closure decides every forbidden pair."
+
+[theorem.ForbiddenOfContradiction]
+order = 86
+id = "ForbiddenOfContradiction"
+cite_id = "PS.THM.FORBIDDEN_OF_CONTRADICTION"
+name = "A contradiction makes every pair forbidden"
+lean_symbol = "SE.Persistence.forbidden_of_contradiction"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "When some pair asserted distinct is generated-identical, every pair is forbidden. Constructive form of PS.THM.FORBIDDEN_OF_NOT_CONSISTENT."
+
+[theorem.ForbiddenOfNotConsistent]
+order = 87
+id = "ForbiddenOfNotConsistent"
+cite_id = "PS.THM.FORBIDDEN_OF_NOT_CONSISTENT"
+name = "Under inconsistency every pair is forbidden"
+lean_symbol = "SE.Persistence.forbidden_of_not_consistent"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "Under inconsistent commitments, every pair is forbidden, including pairs that are required and pairs in classes that are not contradicted."
+
+[theorem.ContradictedOfGenerated]
+order = 88
+id = "ContradictedOfGenerated"
+cite_id = "PS.THM.CONTRADICTED_OF_GENERATED"
+name = "Contradiction is a property of a generated class"
+lean_symbol = "SE.Persistence.Contradicted.of_generated"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "If the class of x is contradicted and y is generated-identical to x, the class of y is contradicted."
+
+[theorem.ConsistentIffForallNotContradicted]
+order = 89
+id = "ConsistentIffForallNotContradicted"
+cite_id = "PS.THM.CONSISTENT_IFF_FORALL_NOT_CONTRADICTED"
+name = "Consistent iff no generated class is contradicted"
+lean_symbol = "SE.Persistence.consistent_iff_forall_not_contradicted"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "The commitments are consistent exactly when no generated class contains a pair asserted distinct."
+
+[theorem.GeneratedAndTransferredDistinctIff]
+order = 90
+id = "GeneratedAndTransferredDistinctIff"
+cite_id = "PS.THM.GENERATED_AND_TRANSFERRED_DISTINCT_IFF"
+name = "Localization of contradiction"
+lean_symbol = "SE.Persistence.generated_and_transferredDistinct_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "A generated-identical pair is also a transferred distinction exactly when its class is contradicted. The pairs the closure both identifies and separates are the pairs inside contradicted classes, and no others."
+
+[theorem.PathDistinctOpenByClosure]
+order = 91
+id = "PathDistinctOpenByClosure"
+cite_id = "PS.THM.PATH_DISTINCT_OPEN_BY_CLOSURE"
+name = "The closure leaves open a pair a class limit forces"
+lean_symbol = "SE.Persistence.pathDistinct_open_by_closure"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "With 0 and 1 and 1 and 2 asserted distinct and no same-commitments, the closure neither identifies nor separates 0 and 2, yet with at most two classes they are forced identical."

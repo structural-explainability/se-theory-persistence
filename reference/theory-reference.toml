@@ -33,6 +33,7 @@ public_modules = [
     # Sort-Object
     "SE.Persistence.Commitment.Branching",
     "SE.Persistence.Commitment.Cardinality",
+    "SE.Persistence.Commitment.Closure",
     "SE.Persistence.Commitment.Compare",
     "SE.Persistence.Commitment.Consistency",
     "SE.Persistence.Commitment.Interpretation",

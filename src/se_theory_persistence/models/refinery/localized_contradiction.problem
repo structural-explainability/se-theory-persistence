@@ -1,0 +1,30 @@
+% localized_contradiction.problem
+%
+% A contradicted generated class beside an unaffected one, the carrier of
+% SETest.Persistence.Closure: {s0, s1, s2, s3, s4}, with s0 ~ s1, s1 ~ s2, and
+% s3 ~ s4 asserted same, and s0 and s2, and s0 and s3, asserted distinct.
+% The class {s0, s1, s2} contains the distinction s0 / s2 and is contradicted;
+% the class {s3, s4} is not.
+%
+% Lean definitions and theorems (reference/):
+%   PS.DEF.TRANSFERRED_DISTINCT, PS.DEF.CONTRADICTED,
+%   PS.THM.GENERATED_AND_TRANSFERRED_DISTINCT_IFF,
+%   PS.THM.CONSISTENT_IFF_FORALL_NOT_CONTRADICTED,
+%   PS.THM.FORBIDDEN_OF_NOT_CONSISTENT
+%
+% The Lean results concern the mathematical closure. This problem tests the
+% separate claim that Refinery's propagation with the rules of
+% commitments.refinery computes that closure on this carrier.
+% The carrier is closed.
+
+problem localized_contradiction.
+import commitments.
+
+State(s0). State(s1). State(s2). State(s3). State(s4).
+!exists(State::new).
+
+P(s0, s1).
+P(s1, s2).
+P(s3, s4).
+D(s0, s2).
+D(s0, s3).

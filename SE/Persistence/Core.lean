@@ -22,6 +22,7 @@ public import SE.Persistence.Commitment.Branching
 public import SE.Persistence.Commitment.Compare
 public import SE.Persistence.Commitment.Interpretation
 public import SE.Persistence.Commitment.Observed
+public import SE.Persistence.Commitment.Closure
 
 /-!
 # Core

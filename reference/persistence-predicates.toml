@@ -359,3 +359,23 @@ lean_symbol = "SE.Persistence.Licence.OperatorLevelOn"
 lean_kind = "def"
 source_module = "SE.Persistence.Relation.Licence"
 description = "A licence is operator-level on a dynamics when any two steps of the same operator are either both licensed or both not."
+
+[predicate.TransferredDistinct]
+order = 36
+id = "TransferredDistinct"
+cite_id = "PS.DEF.TRANSFERRED_DISTINCT"
+name = "Transferred distinct"
+lean_symbol = "SE.Persistence.TransferredDistinct"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "x and y are a transferred distinction: some pair (u, v) is asserted distinct, and x is generated-identical to one of u, v while y is generated-identical to the other. The part of the commitment closure that must be distinct."
+
+[predicate.Contradicted]
+order = 37
+id = "Contradicted"
+cite_id = "PS.DEF.CONTRADICTED"
+name = "Contradicted"
+lean_symbol = "SE.Persistence.Contradicted"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Closure"
+description = "The generated class of x is contradicted: it contains a pair asserted distinct. A local account of where a contradiction among commitments lies."

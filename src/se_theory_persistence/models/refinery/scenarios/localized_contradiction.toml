@@ -1,0 +1,36 @@
+schema = "se-refinery-scenario-1"
+id = "persistence-localized-contradiction"
+question = "Does Refinery's propagation place error exactly on the pairs inside the contradicted generated class, leaving an unaffected class identified and a distinction transferred out of the contradicted class plainly false, as PS.THM.GENERATED_AND_TRANSFERRED_DISTINCT_IFF says of the mathematical closure?"
+lean = [
+  "PS.DEF.TRANSFERRED_DISTINCT",
+  "PS.DEF.CONTRADICTED",
+  "PS.THM.GENERATED_AND_TRANSFERRED_DISTINCT_IFF",
+  "PS.THM.CONSISTENT_IFF_FORALL_NOT_CONTRADICTED",
+  "PS.THM.FORBIDDEN_OF_NOT_CONSISTENT",
+]
+problem = "../localized_contradiction.problem"
+limitations = "Closed carrier of five states. Expected values were derived from the Lean localization theorem before this scenario was run; the earlier inconsistent_commitments scenario had already shown error confined to one class, so the new predictions are the unaffected class and the transferred cross-class distinction. The scenario uses the same rule module as the other Persistence Refinery models, so it tests that encoding's correspondence with the Lean closure on one more carrier; it is not independent evidence for the Lean theorems, which are proved."
+
+[[task]]
+label = "closure-by-propagation"
+kind = "propagate"
+expected = "inconsistent"
+note = "Inside {s0, s1, s2}: error, reflexive pairs included. Inside {s3, s4}: identified, not error. Across classes: s1 / s4 and s2 / s4 are transferred distinctions (s0 / s3 carried along s1 ~ s0 and s3 ~ s4), so false, not error."
+
+[task.values]
+"E(s0, s2)" = "error"
+"E(s1, s2)" = "error"
+"E(s0, s0)" = "error"
+"E(s1, s1)" = "error"
+"E(s3, s4)" = "true"
+"E(s3, s3)" = "true"
+"E(s4, s4)" = "true"
+"E(s0, s3)" = "false"
+"E(s1, s4)" = "false"
+"E(s2, s4)" = "false"
+
+[[task]]
+label = "no-admissible-relation"
+kind = "generate"
+expected = "unsatisfiable"
+note = "PS.THM.CONSISTENT_IFF_EXISTS_ADMISSIBLE with PS.THM.CONSISTENT_IFF_FORALL_NOT_CONTRADICTED: a contradicted class leaves no admissible relation."
