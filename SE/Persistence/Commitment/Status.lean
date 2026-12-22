@@ -96,9 +96,10 @@ theorem required_iff_forall_admissible {P D : C → C → Prop}
 
 -- RR.DEFINES: PS.THM.FORBIDDEN_IFF_ALL_ADMISSIBLE
 /--
-A pair is forbidden exactly when every admissible identity relation separates
-it. This holds without assuming the commitments are consistent: if none is, both
-sides are true.
+`x` and `y` are forbidden to be identical under `(P, D)` if and only if for
+every identity relation `E` admissible for `(P, D)`, it is not the case that
+`E x y`. This holds without assuming the commitments are consistent: if no
+admissible identity relation exists, both sides hold.
 -/
 theorem forbidden_iff_forall_admissible {P D : C → C → Prop} {x y : C} :
     Forbidden P D x y ↔ ∀ E, Admissible P D E → ¬ E x y := by

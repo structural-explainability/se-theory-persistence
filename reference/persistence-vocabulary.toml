@@ -18,7 +18,7 @@ name = "Coarse"
 lean_symbol = "SE.Persistence.Classification.coarse"
 lean_kind = "def"
 source_module = "SE.Persistence.Domain.Classification"
-description = "The total three-valued matrix obtained by sending inapplicable to ign. This forgets applicability. coarse_eq_prs_iff shows it preserves the preserving set."
+description = "The total three-valued matrix obtained by sending inapplicable to ign. This forgets applicability. coarse_eq_prs_iff shows that the coarse value is prs exactly at the identity-preserving transformations."
 
 [vocabulary.ReferenceClassificationValues]
 order = 2
@@ -54,11 +54,11 @@ description = "The predicates a presentation can express: those of the form P (�
 order = 5
 id = "ClassificationToLicence"
 cite_id = "PS.DEF.CLASSIFICATION_TO_LICENCE"
-name = "To licence"
-lean_symbol = "SE.Persistence.Classification.toLicence"
+name = "To license"
+lean_symbol = "SE.Persistence.Classification.toLicense"
 lean_kind = "def"
-source_module = "SE.Persistence.Relation.Licence"
-description = "The licence that licenses every step of every preserving operator."
+source_module = "SE.Persistence.Relation.License"
+description = "The license that licenses every step of every identity-preserving operator."
 
 [vocabulary.TwoSteps]
 order = 6
@@ -67,7 +67,7 @@ cite_id = "PS.DEF.TWO_STEPS"
 name = "Two steps"
 lean_symbol = "SE.Persistence.twoSteps"
 lean_kind = "def"
-source_module = "SE.Persistence.Relation.Licence"
+source_module = "SE.Persistence.Relation.License"
 description = "One operator with two steps: 0 → 1 and 2 → 3."
 
 [vocabulary.FirstOnly]
@@ -77,5 +77,5 @@ cite_id = "PS.DEF.FIRST_ONLY"
 name = "First only"
 lean_symbol = "SE.Persistence.firstOnly"
 lean_kind = "def"
-source_module = "SE.Persistence.Relation.Licence"
-description = "The licence that licenses only steps that start at 0."
+source_module = "SE.Persistence.Relation.License"
+description = "The license that licenses only steps that start at 0."

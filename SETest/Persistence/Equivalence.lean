@@ -33,7 +33,7 @@ example {C : Type} (d : Dynamics Toy C) : P2.identityRel d = P2'.identityRel d :
 
 -- Equal preserving sets give equal identity relations.
 example {C : Type} (d : Dynamics Toy C) : P2.identityRel d = P3.identityRel d :=
-  Classification.identityRel_eq_of_prs_iff d fun t => by cases t <;> decide
+  Classification.identityRel_eq_of_isIdentityPreserving_iff d fun t => by cases t <;> decide
 
 -- On the free dynamics the private pair of `a` is identity-related under P1
 -- (which preserves `a`) and not under P2 (which breaks it).

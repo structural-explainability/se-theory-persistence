@@ -30,7 +30,7 @@ example : Classification.NonCollapsing (freeDynamics Toy) P1 P2 :=
 -- P2 and P3 have equal (empty) preserving sets, so they never separate.
 example {C : Type} (d : Dynamics Toy C) :
     ¬ Classification.NonCollapsing d P2 P3 := fun h =>
-  absurd (Classification.identityRel_eq_of_prs_iff d
+  absurd (Classification.identityRel_eq_of_isIdentityPreserving_iff d
     (fun t => by cases t <;> decide)) h
 
 example : ¬ Classification.NonCollapsing (freeDynamics Toy) P2 P3 := fun h => by

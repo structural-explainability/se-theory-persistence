@@ -43,73 +43,95 @@ namespace SE.Persistence
 variable {T C : Type}
 
 -- RR.DEFINES: PS.DEF.NON_COLLAPSING
-/-- The classifications generate different identity relations on `d`. -/
-def Classification.NonCollapsing (d : Dynamics T C) (c c' : Classification T) :
-    Prop :=
-  c.identityRel d ≠ c'.identityRel d
+/--
+`classification` and `classification'` are non-collapsing on `dynamics`: it is
+not the case that their identity relations on `dynamics` are equal.
+-/
+def Classification.NonCollapsing (dynamics : Dynamics T C)
+    (classification classification' : Classification T) : Prop :=
+  classification.identityRel dynamics ≠ classification'.identityRel dynamics
 
 -- RR.DEFINES: PS.THM.PRS_DIFFERENCE_OF_NON_COLLAPSING
-/-- Non-collapse on any dynamics forces a preserving-set difference. -/
-theorem Classification.prs_difference_of_nonCollapsing {c c' : Classification T}
-    {d : Dynamics T C} (h : Classification.NonCollapsing d c c') :
-    ∃ t, ¬ (c.IsPrs t ↔ c'.IsPrs t) :=
+/--
+If `classification` and `classification'` are non-collapsing on some dynamics,
+then there exists at least one transformation such that it is not the case
+that it is identity-preserving under `classification` if and only if it is
+identity-preserving under `classification'`.
+-/
+theorem Classification.isIdentityPreserving_difference_of_nonCollapsing
+    {classification classification' : Classification T} {dynamics : Dynamics T C}
+    (h : Classification.NonCollapsing dynamics classification classification') :
+    ∃ transformation, ¬ (classification.IsIdentityPreserving transformation ↔
+      classification'.IsIdentityPreserving transformation) :=
   Classical.byContradiction fun hne =>
-    h (Classification.identityRel_eq_of_prs_iff d fun t =>
+    h (Classification.identityRel_eq_of_isIdentityPreserving_iff dynamics fun t =>
       Classical.byContradiction fun hn => hne ⟨t, hn⟩)
 
 -- RR.DEFINES: PS.THM.NON_COLLAPSING_FREE_IFF
 /--
-On the free dynamics, two classifications are non-collapsing exactly when their
-preserving sets differ.
+On the free dynamics, `classification` and `classification'` are
+non-collapsing if and only if there exists at least one transformation such
+that it is not the case that it is identity-preserving under `classification`
+if and only if it is identity-preserving under `classification'`.
 -/
-theorem Classification.nonCollapsing_free_iff (c c' : Classification T) :
-    Classification.NonCollapsing (freeDynamics T) c c' ↔
-      ∃ t, ¬ (c.IsPrs t ↔ c'.IsPrs t) := by
+theorem Classification.nonCollapsing_free_iff
+    (classification classification' : Classification T) :
+    Classification.NonCollapsing (freeDynamics T) classification classification' ↔
+      ∃ transformation, ¬ (classification.IsIdentityPreserving transformation ↔
+        classification'.IsIdentityPreserving transformation) := by
   constructor
-  · exact Classification.prs_difference_of_nonCollapsing
+  · exact Classification.isIdentityPreserving_difference_of_nonCollapsing
   · rintro ⟨t, ht⟩ heq
     apply ht
-    rw [← Classification.identityRel_free_iff c t,
-      ← Classification.identityRel_free_iff c' t, heq]
+    rw [← Classification.identityRel_free_iff classification t,
+      ← Classification.identityRel_free_iff classification' t, heq]
 
-/-- On the free dynamics, survival of a private pair is exactly preservation. -/
-theorem Classification.survives_free_iff (c : Classification T) (t : T) :
-    c.Survives (freeDynamics T) (t, false) (t, true) ↔ c.IsPrs t := by
+/--
+On the free dynamics, identity survives from `(t, false)` to `(t, true)` under
+`classification` if and only if `t` is identity-preserving under
+`classification`.
+-/
+theorem Classification.survives_free_iff (classification : Classification T) (t : T) :
+    classification.Survives (freeDynamics T) (t, false) (t, true) ↔
+      classification.IsIdentityPreserving t := by
   constructor
   · intro h
-    exact (Classification.identityRel_free_iff c t).1
+    exact (Classification.identityRel_free_iff classification t).1
       (Classification.survives_identityRel h)
   · intro h
-    exact Classification.survives_of_stepRel ⟨t, h, rfl, rfl⟩
+    exact Classification.survives_of_preservingStep ⟨t, h, rfl, rfl⟩
 
 -- RR.DEFINES: PS.THM.SURVIVES_NE_IDENTITY_REL_FREE
 /--
-Survival is strictly weaker than the identity relation: for a preserving
-transformation, its private pair survives forward, does not survive backward,
-and is identity-related backward.
+Survival is strictly weaker than the identity relation. On the free dynamics,
+if `t` is identity-preserving under `classification`, then identity survives
+from `(t, false)` to `(t, true)`, and it is not the case that identity survives
+from `(t, true)` to `(t, false)`, and `(t, true)` and `(t, false)` are
+identity-related.
 -/
-theorem Classification.survives_ne_identityRel_free (c : Classification T)
-    {t : T} (h : c.IsPrs t) :
-    c.Survives (freeDynamics T) (t, false) (t, true) ∧
-      ¬ c.Survives (freeDynamics T) (t, true) (t, false) ∧
-      c.identityRel (freeDynamics T) (t, true) (t, false) := by
-  have hf : c.Survives (freeDynamics T) (t, false) (t, true) :=
-    (Classification.survives_free_iff c t).2 h
+theorem Classification.survives_ne_identityRel_free (classification : Classification T)
+    {t : T} (h : classification.IsIdentityPreserving t) :
+    classification.Survives (freeDynamics T) (t, false) (t, true) ∧
+      ¬ classification.Survives (freeDynamics T) (t, true) (t, false) ∧
+      classification.identityRel (freeDynamics T) (t, true) (t, false) := by
+  have hf : classification.Survives (freeDynamics T) (t, false) (t, true) :=
+    (Classification.survives_free_iff classification t).2 h
   refine ⟨hf, ?_, ?_⟩
   · intro hs
-    have := Classification.survives_free_true c hs
+    have := Classification.survives_free_true classification hs
     simp at this
-  · exact (Classification.identityRel_equivalence c (freeDynamics T)).symm
+  · exact (Classification.identityRel_equivalence classification (freeDynamics T)).symm
       (Classification.survives_identityRel hf)
 
 -- RR.DEFINES: PS.THM.STEP_BRK_NOT_SEPARATING
 /--
-Breakage does not separate in general: some classification and dynamics have a
-breaking step between states that are also identity-related.
+Breakage does not separate in general: there exist at least one
+classification, dynamics, and states `x`, `y` such that there is an
+identity-breaking step from `x` to `y` and `x` and `y` are identity-related.
 -/
-theorem Classification.stepBrk_not_separating :
-    ∃ (c : Classification Bool) (d : Dynamics Bool Unit) (x y : Unit),
-      c.stepBrk d x y ∧ c.identityRel d x y := by
+theorem Classification.breakingStep_not_separating :
+    ∃ (classification : Classification Bool) (dynamics : Dynamics Bool Unit) (x y : Unit),
+      classification.breakingStep dynamics x y ∧ classification.identityRel dynamics x y := by
   refine ⟨⟨fun b => if b then some ClassificationValue.prs
       else some ClassificationValue.brk, fun _ => False⟩,
     ⟨fun _ _ _ => True⟩, (), (), ⟨false, rfl, trivial⟩, ?_⟩

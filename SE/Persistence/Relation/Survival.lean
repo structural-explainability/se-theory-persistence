@@ -30,42 +30,70 @@ namespace SE.Persistence
 variable {T C : Type}
 
 -- RR.DEFINES: PS.DEF.STEP_REL
-/-- One step of a preserving transformation of `c`. -/
-def Classification.stepRel (c : Classification T) (d : Dynamics T C) : C → C → Prop :=
-  fun x y => ∃ t, c.IsPrs t ∧ d.step t x y
+/--
+`preservingStep x y`: there exists at least one transformation that is
+identity-preserving under `classification` and such that `dynamics` relates
+`x` to `y` by one step of it.
+-/
+def Classification.preservingStep (classification : Classification T)
+    (dynamics : Dynamics T C) : C → C → Prop :=
+  fun x y => ∃ transformation,
+    classification.IsIdentityPreserving transformation ∧ dynamics.step transformation x y
 
 -- RR.DEFINES: PS.DEF.SURVIVES
-/-- Identity survives from `x` to `y`: a finite chain of preserving steps. -/
-def Classification.Survives (c : Classification T) (d : Dynamics T C) :
+/--
+Identity survives from `x` to `y` under `classification` on `dynamics`: `y` is
+reached from `x` by a finite chain of identity-preserving steps.
+-/
+def Classification.Survives (classification : Classification T) (dynamics : Dynamics T C) :
     C → C → Prop :=
-  fun x y => Reach (c.stepRel d) x y
+  fun x y => Reach (classification.preservingStep dynamics) x y
 
-/-- Survival is reflexive. -/
-theorem Classification.survives_refl (c : Classification T) (d : Dynamics T C)
-    (x : C) : c.Survives d x x :=
+/-- For every state `x`, identity survives from `x` to `x`. -/
+theorem Classification.survives_refl (classification : Classification T)
+    (dynamics : Dynamics T C) (x : C) : classification.Survives dynamics x x :=
   Reach.refl
 
-/-- A preserving step is a survival. -/
-theorem Classification.survives_of_stepRel {c : Classification T}
-    {d : Dynamics T C} {x y : C} (h : c.stepRel d x y) : c.Survives d x y :=
+/--
+If there is an identity-preserving step from `x` to `y`, then identity survives
+from `x` to `y`.
+-/
+theorem Classification.survives_of_preservingStep {classification : Classification T}
+    {dynamics : Dynamics T C} {x y : C} (h : classification.preservingStep dynamics x y) :
+    classification.Survives dynamics x y :=
   Reach.single h
 
-/-- Survival is transitive. -/
-theorem Classification.Survives.trans {c : Classification T} {d : Dynamics T C}
-    {x y z : C} (h1 : c.Survives d x y) (h2 : c.Survives d y z) :
-    c.Survives d x z :=
+/--
+If identity survives from `x` to `y` and from `y` to `z`, then identity survives
+from `x` to `z`.
+-/
+theorem Classification.Survives.trans {classification : Classification T}
+    {dynamics : Dynamics T C} {x y z : C} (h1 : classification.Survives dynamics x y)
+    (h2 : classification.Survives dynamics y z) :
+    classification.Survives dynamics x z :=
   Reach.trans h1 h2
 
 -- RR.DEFINES: PS.THM.SURVIVES_MONO
-/-- Preserving more transformations survives more. -/
-theorem Classification.survives_mono {c c' : Classification T}
-    {d : Dynamics T C} (h : ∀ t, c.IsPrs t → c'.IsPrs t) {x y : C}
-    (hs : c.Survives d x y) : c'.Survives d x y :=
+/--
+If every transformation identity-preserving under `classification` is
+identity-preserving under `classification'`, then for every `x` and `y`: if
+identity survives from `x` to `y` under `classification` on `dynamics`, then it
+survives from `x` to `y` under `classification'` on `dynamics`.
+-/
+theorem Classification.survives_mono {classification classification' : Classification T}
+    {dynamics : Dynamics T C}
+    (h : ∀ transformation, classification.IsIdentityPreserving transformation →
+      classification'.IsIdentityPreserving transformation)
+    {x y : C} (hs : classification.Survives dynamics x y) :
+    classification'.Survives dynamics x y :=
   Reach.mono (fun _ _ ⟨t, ht, hst⟩ => ⟨t, h t ht, hst⟩) hs
 
-/-- On the free dynamics nothing leaves a state of the form `(t, true)`. -/
-theorem Classification.survives_free_true (c : Classification T) {t : T}
-    {y : T × Bool} (h : c.Survives (freeDynamics T) (t, true) y) :
+/--
+On the free dynamics, if identity survives from `(t, true)` to `y`, then
+`y = (t, true)`: nothing leaves a state of the form `(t, true)`.
+-/
+theorem Classification.survives_free_true (classification : Classification T) {t : T}
+    {y : T × Bool} (h : classification.Survives (freeDynamics T) (t, true) y) :
     y = (t, true) := by
   unfold Classification.Survives at h
   induction h with

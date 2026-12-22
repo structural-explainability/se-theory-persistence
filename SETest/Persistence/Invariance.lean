@@ -36,7 +36,7 @@ example {C : Type} (d : Dynamics Toy C) (φ : C → Prop) : P2.Invariant d φ :=
 -- Invariants of P1 are invariants of P2.
 example {C : Type} (d : Dynamics Toy C) (φ : C → Prop)
     (h : P1.Invariant d φ) : P2.Invariant d φ :=
-  Classification.invariant_of_prs_subset
+  Classification.invariant_of_isIdentityPreserving_subset
     (fun t ht => by cases t <;> exact absurd ht (by decide)) h
 
 -- Invariants do not change along survival.

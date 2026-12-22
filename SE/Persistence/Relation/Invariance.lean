@@ -131,16 +131,25 @@ theorem observational_completeness_iff_invariant_saturation
     exact h hφ x y hxy
 
 -- RR.DEFINES: PS.DEF.INVARIANT
-/-- `φ` is unchanged by every preserving step of `c` on `d`. -/
-def Classification.Invariant (c : Classification T) (d : Dynamics T C)
+/--
+`φ` is a persistence invariant of `classification` on `dynamics`: for every `x`
+and `y`, if there is an identity-preserving step from `x` to `y`, then `φ x` if
+and only if `φ y`.
+-/
+def Classification.Invariant (classification : Classification T) (dynamics : Dynamics T C)
     (φ : C → Prop) : Prop :=
-  ∀ x y, c.stepRel d x y → (φ x ↔ φ y)
+  ∀ x y, classification.preservingStep dynamics x y → (φ x ↔ φ y)
 
 -- RR.DEFINES: PS.THM.INVARIANT_IFF_RESPECTS_IDENTITY_REL
-/-- Invariance under preserving steps is respect for `~_P`. -/
+/--
+`φ` is an invariant of `classification` on `dynamics` if and only if for every
+`x` and `y`: if `x` and `y` are identity-related, then `φ x` if and only if
+`φ y`.
+-/
 theorem Classification.invariant_iff_respects_identityRel
-    (c : Classification T) (d : Dynamics T C) (φ : C → Prop) :
-    c.Invariant d φ ↔ ∀ x y, c.identityRel d x y → (φ x ↔ φ y) := by
+    (classification : Classification T) (dynamics : Dynamics T C) (φ : C → Prop) :
+    classification.Invariant dynamics φ ↔
+      ∀ x y, classification.identityRel dynamics x y → (φ x ↔ φ y) := by
   constructor
   · intro h x y hg
     exact Generated.le_of_equivalence
@@ -150,37 +159,55 @@ theorem Classification.invariant_iff_respects_identityRel
     exact h x y (Generated.rel hxy)
 
 -- RR.DEFINES: PS.THM.IDENTITY_REL_IFF_ALL_INVARIANTS_AGREE
-/-- Identity holds exactly when every persistence invariant agrees at the two states. -/
+/--
+`x` and `y` are identity-related under `classification` on `dynamics` if and
+only if for every invariant `φ` of `classification` on `dynamics`, `φ x` if and
+only if `φ y`.
+-/
 theorem Classification.identityRel_iff_all_invariants_agree
-    (c : Classification T) (d : Dynamics T C) (x y : C) :
-    c.identityRel d x y ↔ ∀ φ, c.Invariant d φ → (φ x ↔ φ y) := by
-  change Generated (c.stepRel d) x y ↔ _
+    (classification : Classification T) (dynamics : Dynamics T C) (x y : C) :
+    classification.identityRel dynamics x y ↔
+      ∀ φ, classification.Invariant dynamics φ → (φ x ↔ φ y) := by
+  change Generated (classification.preservingStep dynamics) x y ↔ _
   rw [generated_eq_observationalEquivalence]
   rfl
 
-/-- An invariant does not change along survival. -/
-theorem Classification.Invariant.survives {c : Classification T}
-    {d : Dynamics T C} {φ : C → Prop} (h : c.Invariant d φ) {x y : C}
-    (hs : c.Survives d x y) : φ x ↔ φ y :=
-  (Classification.invariant_iff_respects_identityRel c d φ).1 h x y
+/--
+If `φ` is an invariant of `classification` on `dynamics` and identity survives
+from `x` to `y`, then `φ x` if and only if `φ y`.
+-/
+theorem Classification.Invariant.survives {classification : Classification T}
+    {dynamics : Dynamics T C} {φ : C → Prop} (h : classification.Invariant dynamics φ)
+    {x y : C} (hs : classification.Survives dynamics x y) : φ x ↔ φ y :=
+  (Classification.invariant_iff_respects_identityRel classification dynamics φ).1 h x y
     (Classification.survives_identityRel hs)
 
-/-- The negation of an invariant is an invariant. -/
-theorem Classification.Invariant.not {c : Classification T} {d : Dynamics T C}
-    {φ : C → Prop} (h : c.Invariant d φ) : c.Invariant d (fun x => ¬ φ x) :=
+/-- If `φ` is an invariant, then `fun x => ¬ φ x` is an invariant. -/
+theorem Classification.Invariant.not {classification : Classification T}
+    {dynamics : Dynamics T C} {φ : C → Prop} (h : classification.Invariant dynamics φ) :
+    classification.Invariant dynamics (fun x => ¬ φ x) :=
   fun x y hxy => not_congr (h x y hxy)
 
-/-- The conjunction of two invariants is an invariant. -/
-theorem Classification.Invariant.and {c : Classification T} {d : Dynamics T C}
-    {φ ψ : C → Prop} (hφ : c.Invariant d φ) (hψ : c.Invariant d ψ) :
-    c.Invariant d (fun x => φ x ∧ ψ x) :=
+/-- If `φ` and `ψ` are invariants, then `fun x => φ x ∧ ψ x` is an invariant. -/
+theorem Classification.Invariant.and {classification : Classification T}
+    {dynamics : Dynamics T C} {φ ψ : C → Prop} (hφ : classification.Invariant dynamics φ)
+    (hψ : classification.Invariant dynamics ψ) :
+    classification.Invariant dynamics (fun x => φ x ∧ ψ x) :=
   fun x y hxy => and_congr (hφ x y hxy) (hψ x y hxy)
 
 -- RR.DEFINES: PS.THM.INVARIANT_OF_PRS_SUBSET
-/-- A classification that preserves fewer transformations has more invariants. -/
-theorem Classification.invariant_of_prs_subset {c c' : Classification T}
-    {d : Dynamics T C} (h : ∀ t, c.IsPrs t → c'.IsPrs t) {φ : C → Prop}
-    (hφ : c'.Invariant d φ) : c.Invariant d φ :=
+/--
+If every transformation identity-preserving under `classification` is
+identity-preserving under `classification'`, then every invariant of
+`classification'` on `dynamics` is an invariant of `classification` on
+`dynamics`.
+-/
+theorem Classification.invariant_of_isIdentityPreserving_subset
+    {classification classification' : Classification T} {dynamics : Dynamics T C}
+    (h : ∀ transformation, classification.IsIdentityPreserving transformation →
+      classification'.IsIdentityPreserving transformation)
+    {φ : C → Prop} (hφ : classification'.Invariant dynamics φ) :
+    classification.Invariant dynamics φ :=
   fun x y ⟨t, ht, hs⟩ => hφ x y ⟨t, h t ht, hs⟩
 
 end

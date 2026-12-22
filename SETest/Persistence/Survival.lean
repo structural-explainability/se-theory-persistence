@@ -28,7 +28,7 @@ open SE.Persistence
 example : P1.Survives loop () () := Classification.survives_refl P1 loop ()
 
 example : P1.Survives loop () () :=
-  Classification.survives_of_stepRel ⟨.a, by decide, trivial⟩
+  Classification.survives_of_preservingStep ⟨.a, by decide, trivial⟩
 
 example (c : Classification Toy) (d : Dynamics Toy Unit) (x y z : Unit)
     (h1 : c.Survives d x y) (h2 : c.Survives d y z) : c.Survives d x z :=

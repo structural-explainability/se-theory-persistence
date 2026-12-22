@@ -51,11 +51,11 @@ def PS_TYPE_GENERATED : String :=
 def PS_DEF_APPLICABLE : String :=
   "PS.DEF.APPLICABLE"
 
-/-- Stable citation identifier for `Classification.IsPrs`. -/
+/-- Stable citation identifier for `Classification.IsIdentityPreserving`. -/
 def PS_DEF_IS_PRS : String :=
   "PS.DEF.IS_PRS"
 
-/-- Stable citation identifier for `Classification.IsBrk`. -/
+/-- Stable citation identifier for `Classification.IsIdentityBreaking`. -/
 def PS_DEF_IS_BRK : String :=
   "PS.DEF.IS_BRK"
 
@@ -71,7 +71,7 @@ def PS_DEF_COARSE : String :=
 def PS_DEF_REFERENCE_CLASSIFICATION_VALUES : String :=
   "PS.DEF.REFERENCE_CLASSIFICATION_VALUES"
 
-/-- Stable citation identifier for `Classification.stepBrk`. -/
+/-- Stable citation identifier for `Classification.breakingStep`. -/
 def PS_DEF_STEP_BRK : String :=
   "PS.DEF.STEP_BRK"
 
@@ -91,7 +91,7 @@ def PS_DEF_INVARIANT : String :=
 def PS_DEF_NON_COLLAPSING : String :=
   "PS.DEF.NON_COLLAPSING"
 
-/-- Stable citation identifier for `Classification.stepRel`. -/
+/-- Stable citation identifier for `Classification.preservingStep`. -/
 def PS_DEF_STEP_REL : String :=
   "PS.DEF.STEP_REL"
 
@@ -107,7 +107,10 @@ def PS_DEF_SURVIVES : String :=
 def PS_THM_APPLICABLE_IFF : String :=
   "PS.THM.APPLICABLE_IFF"
 
-/-- Stable citation identifier for `Classification.not_isPrs_of_isBrk`. -/
+/--
+Stable citation identifier for
+`Classification.not_isIdentityPreserving_of_isIdentityBreaking`.
+-/
 def PS_THM_NOT_IS_PRS_OF_IS_BRK : String :=
   "PS.THM.NOT_IS_PRS_OF_IS_BRK"
 
@@ -115,7 +118,7 @@ def PS_THM_NOT_IS_PRS_OF_IS_BRK : String :=
 def PS_THM_COARSE_EQ_PRS_IFF : String :=
   "PS.THM.COARSE_EQ_PRS_IFF"
 
-/-- Stable citation identifier for `Classification.not_identityRel_of_stepBrk_free`. -/
+/-- Stable citation identifier for `Classification.not_identityRel_of_breakingStep_free`. -/
 def PS_THM_NOT_IDENTITY_REL_OF_STEP_BRK_FREE : String :=
   "PS.THM.NOT_IDENTITY_REL_OF_STEP_BRK_FREE"
 
@@ -131,7 +134,7 @@ def PS_THM_SURVIVES_IDENTITY_REL : String :=
 def PS_THM_IDENTITY_REL_MONO : String :=
   "PS.THM.IDENTITY_REL_MONO"
 
-/-- Stable citation identifier for `Classification.identityRel_eq_of_prs_iff`. -/
+/-- Stable citation identifier for `Classification.identityRel_eq_of_isIdentityPreserving_iff`. -/
 def PS_THM_IDENTITY_REL_EQ_OF_PRS_IFF : String :=
   "PS.THM.IDENTITY_REL_EQ_OF_PRS_IFF"
 
@@ -147,11 +150,14 @@ def PS_THM_IDENTITY_REL_FREE_IFF : String :=
 def PS_THM_INVARIANT_IFF_RESPECTS_IDENTITY_REL : String :=
   "PS.THM.INVARIANT_IFF_RESPECTS_IDENTITY_REL"
 
-/-- Stable citation identifier for `Classification.invariant_of_prs_subset`. -/
+/-- Stable citation identifier for `Classification.invariant_of_isIdentityPreserving_subset`. -/
 def PS_THM_INVARIANT_OF_PRS_SUBSET : String :=
   "PS.THM.INVARIANT_OF_PRS_SUBSET"
 
-/-- Stable citation identifier for `Classification.prs_difference_of_nonCollapsing`. -/
+/--
+Stable citation identifier for
+`Classification.isIdentityPreserving_difference_of_nonCollapsing`.
+-/
 def PS_THM_PRS_DIFFERENCE_OF_NON_COLLAPSING : String :=
   "PS.THM.PRS_DIFFERENCE_OF_NON_COLLAPSING"
 
@@ -163,7 +169,7 @@ def PS_THM_NON_COLLAPSING_FREE_IFF : String :=
 def PS_THM_SURVIVES_NE_IDENTITY_REL_FREE : String :=
   "PS.THM.SURVIVES_NE_IDENTITY_REL_FREE"
 
-/-- Stable citation identifier for `Classification.stepBrk_not_separating`. -/
+/-- Stable citation identifier for `Classification.breakingStep_not_separating`. -/
 def PS_THM_STEP_BRK_NOT_SEPARATING : String :=
   "PS.THM.STEP_BRK_NOT_SEPARATING"
 

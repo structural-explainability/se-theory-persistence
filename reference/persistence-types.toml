@@ -18,7 +18,7 @@ name = "Classification"
 lean_symbol = "SE.Persistence.Classification"
 lean_kind = "structure"
 source_module = "SE.Persistence.Domain.Classification"
-description = "A persistence classification over the transformation domain T. pattern t is the applicability-and-class pair for t. persist is the declared persistence set. Its relation to the preserving transformations is the predicate Classification.WellFormed, stated separately rather than carried as a field."
+description = "A persistence classification over the transformation domain T. pattern transformation is the applicability-and-class pair for transformation. persist is the declared persistence set. Its relation to the identity-preserving transformations is the predicate Classification.WellFormed, stated separately rather than carried as a field."
 
 [type.ClassificationValue]
 order = 2
@@ -74,8 +74,8 @@ description = "A walk from x to y that begins inside one generated class and the
 order = 7
 id = "Licence"
 cite_id = "PS.TYPE.LICENCE"
-name = "Licence"
-lean_symbol = "SE.Persistence.Licence"
+name = "License"
+lean_symbol = "SE.Persistence.License"
 lean_kind = "structure"
-source_module = "SE.Persistence.Relation.Licence"
-description = "A licence over operators T and states C: licensed t x y says that the step of t from x to y, if it occurs, counts as a continuation."
+source_module = "SE.Persistence.Relation.License"
+description = "A license over operators T and states C: licensed t x y says that the step of t from x to y, if it occurs, counts as a continuation."

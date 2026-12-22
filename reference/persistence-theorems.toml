@@ -20,127 +20,127 @@ name = "Applicable iff"
 lean_symbol = "SE.Persistence.Classification.applicable_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Domain.Classification"
-description = "Applicable means some classification exists."
+description = "transformation is applicable under classification if and only if there exists at least one value v such that the pattern of transformation is some v."
 
 [theorem.NotIsPrsOfIsBrk]
 order = 2
 id = "NotIsPrsOfIsBrk"
 cite_id = "PS.THM.NOT_IS_PRS_OF_IS_BRK"
-name = "Not is prs of is brk"
-lean_symbol = "SE.Persistence.Classification.not_isPrs_of_isBrk"
+name = "Identity-breaking is not identity-preserving"
+lean_symbol = "SE.Persistence.Classification.not_isIdentityPreserving_of_isIdentityBreaking"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Domain.Classification"
-description = "A transformation is not both preserving and breaking."
+description = "If transformation is identity-breaking under classification, then it is not the case that transformation is identity-preserving under classification."
 
 [theorem.CoarseEqPrsIff]
 order = 3
 id = "CoarseEqPrsIff"
 cite_id = "PS.THM.COARSE_EQ_PRS_IFF"
-name = "Coarse eq prs iff"
+name = "Coarse value prs iff identity-preserving"
 lean_symbol = "SE.Persistence.Classification.coarse_eq_prs_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Domain.Classification"
-description = "The coarse matrix preserves exactly the preserving set."
+description = "The coarse value of transformation under classification is prs if and only if transformation is identity-preserving under classification."
 
 [theorem.NotIdentityRelOfStepBrkFree]
 order = 4
 id = "NotIdentityRelOfStepBrkFree"
 cite_id = "PS.THM.NOT_IDENTITY_REL_OF_STEP_BRK_FREE"
-name = "Not identity rel of step brk free"
-lean_symbol = "SE.Persistence.Classification.not_identityRel_of_stepBrk_free"
+name = "On the free dynamics, an identity-breaking step separates"
+lean_symbol = "SE.Persistence.Classification.not_identityRel_of_breakingStep_free"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Breakage"
-description = "On the free dynamics, a breaking step separates its endpoints."
+description = "On the free dynamics, for every x and y: if there is an identity-breaking step from x to y under classification, then it is not the case that x and y are identity-related under classification."
 
 [theorem.IdentityRelEquivalence]
 order = 5
 id = "IdentityRelEquivalence"
 cite_id = "PS.THM.IDENTITY_REL_EQUIVALENCE"
-name = "Identity rel equivalence"
+name = "Identity relation is an equivalence"
 lean_symbol = "SE.Persistence.Classification.identityRel_equivalence"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Equivalence"
-description = "~_P is an equivalence relation."
+description = "The identity relation ~_P of classification on dynamics is an equivalence relation."
 
 [theorem.SurvivesIdentityRel]
 order = 6
 id = "SurvivesIdentityRel"
 cite_id = "PS.THM.SURVIVES_IDENTITY_REL"
-name = "Survives identity rel"
+name = "Survival implies identity relation"
 lean_symbol = "SE.Persistence.Classification.survives_identityRel"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Equivalence"
-description = "Survival implies identity."
+description = "If identity survives from x to y under classification on dynamics, then x and y are identity-related under classification on dynamics."
 
 [theorem.IdentityRelMono]
 order = 7
 id = "IdentityRelMono"
 cite_id = "PS.THM.IDENTITY_REL_MONO"
-name = "Identity rel mono"
+name = "Identity relation is monotone in the preserving set"
 lean_symbol = "SE.Persistence.Classification.identityRel_mono"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Equivalence"
-description = "A larger preserving set generates a larger identity relation."
+description = "If every transformation identity-preserving under classification is identity-preserving under classification', then for every x and y: if x and y are identity-related under classification on dynamics, then they are identity-related under classification' on dynamics."
 
 [theorem.IdentityRelEqOfPrsIff]
 order = 8
 id = "IdentityRelEqOfPrsIff"
 cite_id = "PS.THM.IDENTITY_REL_EQ_OF_PRS_IFF"
-name = "Identity rel eq of prs iff"
-lean_symbol = "SE.Persistence.Classification.identityRel_eq_of_prs_iff"
+name = "Equal identity-preserving sets give equal identity relations"
+lean_symbol = "SE.Persistence.Classification.identityRel_eq_of_isIdentityPreserving_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Equivalence"
-description = "Equal preserving sets give equal identity relations on every dynamics."
+description = "If for every transformation, it is identity-preserving under classification if and only if it is identity-preserving under classification', then the identity relations of classification and classification' on dynamics are equal."
 
 [theorem.IdentityRelEqOfCoarseEq]
 order = 9
 id = "IdentityRelEqOfCoarseEq"
 cite_id = "PS.THM.IDENTITY_REL_EQ_OF_COARSE_EQ"
-name = "Identity rel eq of coarse eq"
+name = "Equal coarse values give equal identity relations"
 lean_symbol = "SE.Persistence.Classification.identityRel_eq_of_coarse_eq"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Equivalence"
-description = "Classifications with the same coarse matrix have the same identity relation on every dynamics. Forgetting applicability does not change ~_P."
+description = "If for every transformation the coarse values of classification and classification' are equal, then their identity relations on dynamics are equal. Forgetting applicability does not change ~_P."
 
 [theorem.IdentityRelFreeIff]
 order = 10
 id = "IdentityRelFreeIff"
 cite_id = "PS.THM.IDENTITY_REL_FREE_IFF"
-name = "Identity rel free iff"
+name = "On the free dynamics, identity relation iff identity-preserving"
 lean_symbol = "SE.Persistence.Classification.identityRel_free_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Equivalence"
-description = "On the free dynamics, ~_P relates a transformation's private pair exactly when the transformation preserves."
+description = "On the free dynamics, the private pair (t, false) and (t, true) of t is identity-related under classification if and only if t is identity-preserving under classification."
 
 [theorem.InvariantIffRespectsIdentityRel]
 order = 11
 id = "InvariantIffRespectsIdentityRel"
 cite_id = "PS.THM.INVARIANT_IFF_RESPECTS_IDENTITY_REL"
-name = "Invariant iff respects identity rel"
+name = "Invariant iff it respects the identity relation"
 lean_symbol = "SE.Persistence.Classification.invariant_iff_respects_identityRel"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Invariance"
-description = "Invariance under preserving steps is respect for ~_P."
+description = "φ is an invariant of classification on dynamics if and only if for every x and y: if x and y are identity-related, then φ x if and only if φ y."
 
 [theorem.InvariantOfPrsSubset]
 order = 12
 id = "InvariantOfPrsSubset"
 cite_id = "PS.THM.INVARIANT_OF_PRS_SUBSET"
-name = "Invariant of prs subset"
-lean_symbol = "SE.Persistence.Classification.invariant_of_prs_subset"
+name = "Fewer identity-preserving transformations give more invariants"
+lean_symbol = "SE.Persistence.Classification.invariant_of_isIdentityPreserving_subset"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Invariance"
-description = "A classification that preserves fewer transformations has more invariants."
+description = "If every transformation identity-preserving under classification is identity-preserving under classification', then every invariant of classification' on dynamics is an invariant of classification on dynamics."
 
 [theorem.PrsDifferenceOfNonCollapsing]
 order = 13
 id = "PrsDifferenceOfNonCollapsing"
 cite_id = "PS.THM.PRS_DIFFERENCE_OF_NON_COLLAPSING"
-name = "Prs difference of non collapsing"
-lean_symbol = "SE.Persistence.Classification.prs_difference_of_nonCollapsing"
+name = "Non-collapse forces an identity-preserving difference"
+lean_symbol = "SE.Persistence.Classification.isIdentityPreserving_difference_of_nonCollapsing"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.NonCollapse"
-description = "Non-collapse on any dynamics forces a preserving-set difference."
+description = "If classification and classification' are non-collapsing on some dynamics, then there exists at least one transformation such that it is not the case that it is identity-preserving under classification if and only if it is identity-preserving under classification'."
 
 [theorem.NonCollapsingFreeIff]
 order = 14
@@ -150,27 +150,27 @@ name = "Non collapsing free iff"
 lean_symbol = "SE.Persistence.Classification.nonCollapsing_free_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.NonCollapse"
-description = "On the free dynamics, two classifications are non-collapsing exactly when their preserving sets differ."
+description = "On the free dynamics, classification and classification' are non-collapsing if and only if there exists at least one transformation such that it is not the case that it is identity-preserving under classification if and only if it is identity-preserving under classification'."
 
 [theorem.SurvivesNeIdentityRelFree]
 order = 15
 id = "SurvivesNeIdentityRelFree"
 cite_id = "PS.THM.SURVIVES_NE_IDENTITY_REL_FREE"
-name = "Survives ne identity rel free"
+name = "Survival differs from the identity relation on the free dynamics"
 lean_symbol = "SE.Persistence.Classification.survives_ne_identityRel_free"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.NonCollapse"
-description = "Survival is strictly weaker than the identity relation: for a preserving transformation, its private pair survives forward, does not survive backward, and is identity-related backward."
+description = "Survival is strictly weaker than the identity relation. On the free dynamics, if t is identity-preserving under classification, then identity survives from (t, false) to (t, true), and it is not the case that identity survives from (t, true) to (t, false), and (t, true) and (t, false) are identity-related."
 
 [theorem.StepBrkNotSeparating]
 order = 16
 id = "StepBrkNotSeparating"
 cite_id = "PS.THM.STEP_BRK_NOT_SEPARATING"
-name = "Step brk not separating"
-lean_symbol = "SE.Persistence.Classification.stepBrk_not_separating"
+name = "An identity-breaking step need not separate"
+lean_symbol = "SE.Persistence.Classification.breakingStep_not_separating"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.NonCollapse"
-description = "Breakage does not separate in general: some classification and dynamics have a breaking step between states that are also identity-related."
+description = "Breakage does not separate in general: there exist at least one classification, dynamics, and states x, y such that there is an identity-breaking step from x to y and x and y are identity-related."
 
 [theorem.SurvivesMono]
 order = 17
@@ -180,7 +180,7 @@ name = "Survives mono"
 lean_symbol = "SE.Persistence.Classification.survives_mono"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Survival"
-description = "Preserving more transformations survives more."
+description = "If every transformation identity-preserving under classification is identity-preserving under classification', then for every x and y: if identity survives from x to y under classification on dynamics, then it survives from x to y under classification' on dynamics."
 
 [theorem.ObservationalequivalenceEquivalence]
 order = 18
@@ -246,11 +246,11 @@ description = "Completeness means every step invariant is constant on observatio
 order = 24
 id = "ClassificationIdentityrelIffAllInvariantsAgree"
 cite_id = "PS.THM.IDENTITY_REL_IFF_ALL_INVARIANTS_AGREE"
-name = "Classification.identityRel_iff_all_invariants_agree"
+name = "Identity relation iff all invariants agree"
 lean_symbol = "SE.Persistence.Classification.identityRel_iff_all_invariants_agree"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Invariance"
-description = "Identity holds exactly when every persistence invariant agrees at the two states."
+description = "x and y are identity-related under classification on dynamics if and only if for every invariant φ of classification on dynamics, φ x if and only if φ y."
 
 [theorem.ObservationalequivalencePresentableIff]
 order = 25
@@ -270,7 +270,7 @@ name = "presentationSound_iff"
 lean_symbol = "SE.Persistence.Classification.presentationSound_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "Soundness means every presentable predicate is a step invariant."
+description = "π is sound for classification on dynamics if and only if every presentable predicate of π is an invariant of the identity-preserving steps."
 
 [theorem.PresentationCompleteIff]
 order = 27
@@ -280,7 +280,7 @@ name = "presentationComplete_iff"
 lean_symbol = "SE.Persistence.Classification.presentationComplete_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "Completeness means every step invariant is constant on presentation classes."
+description = "π is complete for classification on dynamics if and only if every invariant of the identity-preserving steps is an invariant of observational equivalence over the presentable predicates of π."
 
 [theorem.PresentationCompleteIffInvariantsDetermined]
 order = 28
@@ -290,7 +290,7 @@ name = "presentationComplete_iff_invariants_determined"
 lean_symbol = "SE.Persistence.Classification.presentationComplete_iff_invariants_determined"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "Completeness means every identity invariant is determined by the presentation."
+description = "π is complete for classification on dynamics if and only if for every invariant φ of classification on dynamics and every x and y: if π x = π y, then φ x if and only if φ y."
 
 [theorem.NotIdentityRelOfSoundOfNe]
 order = 29
@@ -300,7 +300,7 @@ name = "not_identityRel_of_sound_of_ne"
 lean_symbol = "SE.Persistence.Classification.not_identityRel_of_sound_of_ne"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "A sound presentation that distinguishes two states certifies that they are not identity-related."
+description = "Separation: if π is sound for classification on dynamics and π x ≠ π y, then it is not the case that x and y are identity-related."
 
 [theorem.IdentityRelOfCompleteOfEq]
 order = 30
@@ -310,7 +310,7 @@ name = "identityRel_of_complete_of_eq"
 lean_symbol = "SE.Persistence.Classification.identityRel_of_complete_of_eq"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "A complete presentation that does not distinguish two states certifies that they are identity-related."
+description = "Identification: if π is complete for classification on dynamics and π x = π y, then x and y are identity-related."
 
 [theorem.NotPresentationCompleteIffBlind]
 order = 31
@@ -320,7 +320,7 @@ name = "not_presentationComplete_iff_blind"
 lean_symbol = "SE.Persistence.Classification.not_presentationComplete_iff_blind"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "A presentation is not complete exactly when it fails to separate some states that are not identity-related."
+description = "It is not the case that π is complete for classification on dynamics if and only if π is blind: there exist at least one x and y such that π x = π y and it is not the case that x and y are identity-related."
 
 [theorem.PresentationSoundOfFactor]
 order = 32
@@ -330,7 +330,7 @@ name = "presentationSound_of_factor"
 lean_symbol = "SE.Persistence.Classification.presentationSound_of_factor"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "A coarser presentation of a sound presentation is sound."
+description = "If π is sound for classification on dynamics, then for every g : O → O', the coarser presentation fun x => g (π x) is sound."
 
 [theorem.PresentationCompleteOfFactor]
 order = 33
@@ -340,7 +340,7 @@ name = "presentationComplete_of_factor"
 lean_symbol = "SE.Persistence.Classification.presentationComplete_of_factor"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "If a coarser presentation is complete, so is the finer one."
+description = "If the coarser presentation fun x => g (π x) is complete for classification on dynamics, then π is complete."
 
 [theorem.PresentationBlindExample]
 order = 34
@@ -350,7 +350,7 @@ name = "presentation_blind_example"
 lean_symbol = "SE.Persistence.presentation_blind_example"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Relation.Observability"
-description = "Blindness occurs: some classification, dynamics and presentation fail to separate two states that are not identity-related."
+description = "Blindness occurs: there exist at least one classification, dynamics, presentation π, and states x, y such that π x = π y and it is not the case that x and y are identity-related."
 
 [theorem.AdmissibleGeneratedOfConsistent]
 order = 35
@@ -396,7 +396,7 @@ description = "Distinctness from two independent sources is consistent with P ex
 order = 39
 id = "GeneratedIffReachSymmStep"
 cite_id = "PS.THM.GENERATED_IFF_REACH_SYMM_STEP"
-name = "Generated iff reach symm step"
+name = "Generated identity iff a chain of symmetric steps"
 lean_symbol = "SE.Persistence.generated_iff_reach_symmStep"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Consistency"
@@ -420,7 +420,7 @@ name = "Forbidden iff forall admissible"
 lean_symbol = "SE.Persistence.forbidden_iff_forall_admissible"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Status"
-description = "A pair is forbidden exactly when every admissible identity relation separates it. This holds without assuming the commitments are consistent: if none is, both sides are true."
+description = "x and y are forbidden to be identical under (P, D) if and only if for every identity relation E admissible for (P, D), it is not the case that E x y. This holds without assuming the commitments are consistent: if no admissible identity relation exists, both sides hold."
 
 [theorem.UndeterminedIff]
 order = 42
@@ -596,7 +596,7 @@ description = "Given a preserving step from a to b and a distinction between b a
 order = 59
 id = "GeneratedLEIff"
 cite_id = "PS.THM.GENERATED_LE_IFF"
-name = "Generated le iff"
+name = "Generated containment is checked on generators"
 lean_symbol = "SE.Persistence.generatedLE_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Compare"
@@ -626,7 +626,7 @@ description = "If P and Q generate different identity relations, a single assert
 order = 62
 id = "RequiredImpForcedSame"
 cite_id = "PS.THM.REQUIRED_IMP_FORCED_SAME"
-name = "Required imp forced same"
+name = "Required implies forced same"
 lean_symbol = "SE.Persistence.required_imp_forcedSame"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Interpretation"
@@ -636,7 +636,7 @@ description = "What is required is forced under every constraint."
 order = 63
 id = "ForbiddenImpForcedDistinct"
 cite_id = "PS.THM.FORBIDDEN_IMP_FORCED_DISTINCT"
-name = "Forbidden imp forced distinct"
+name = "Forbidden implies forced distinct"
 lean_symbol = "SE.Persistence.forbidden_imp_forcedDistinct"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Interpretation"
@@ -700,7 +700,7 @@ name = "Presentation sound iff consistent"
 lean_symbol = "SE.Persistence.Classification.presentationSound_iff_consistent"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Observed"
-description = "Soundness of a presentation is consistency with the pairs it separates."
+description = "π is sound for classification on dynamics if and only if the identity-preserving steps are consistent with the pairs that π separates."
 
 [theorem.ClassificationPresentationCompleteIffRequired]
 order = 70
@@ -710,7 +710,7 @@ name = "Presentation complete iff required"
 lean_symbol = "SE.Persistence.Classification.presentationComplete_iff_required"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Observed"
-description = "Completeness of a presentation is: every pair it does not separate is required to be identical."
+description = "π is complete for classification on dynamics if and only if for every x and y: if π x = π y, then x and y are required to be identical by the identity-preserving steps."
 
 [theorem.ClassificationForbiddenOfSeparated]
 order = 71
@@ -720,7 +720,7 @@ name = "Forbidden of separated"
 lean_symbol = "SE.Persistence.Classification.forbidden_of_separated"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Observed"
-description = "A pair a presentation separates is forbidden to be identical."
+description = "If π x ≠ π y, then x and y are forbidden to be identical under the identity-preserving steps of classification and the pairs that π separates."
 
 [theorem.ClassificationTwoPresentationsSoundIff]
 order = 72
@@ -730,27 +730,27 @@ name = "Two presentations sound iff"
 lean_symbol = "SE.Persistence.Classification.two_presentations_sound_iff"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Observed"
-description = "Two presentations are both sound exactly when the preserving steps are consistent with the pairs that either one separates."
+description = "π and π' are both sound for classification on dynamics if and only if the identity-preserving steps are consistent with the pairs that π or π' separates."
 
 [theorem.ClassificationToLicenceStepRel]
 order = 73
 id = "ClassificationToLicenceStepRel"
 cite_id = "PS.THM.TO_LICENCE_STEP_REL"
-name = "To licence step rel"
-lean_symbol = "SE.Persistence.Classification.toLicence_stepRel"
+name = "A classification and its license license the same steps"
+lean_symbol = "SE.Persistence.Classification.toLicense_licensedStep"
 lean_kind = "theorem"
-source_module = "SE.Persistence.Relation.Licence"
-description = "A classification and its licence license the same steps."
+source_module = "SE.Persistence.Relation.License"
+description = "A classification and its license license the same steps."
 
 [theorem.ClassificationToLicenceIdentityRel]
 order = 74
 id = "ClassificationToLicenceIdentityRel"
 cite_id = "PS.THM.TO_LICENCE_IDENTITY_REL"
-name = "To licence identity rel"
-lean_symbol = "SE.Persistence.Classification.toLicence_identityRel"
+name = "A classification and its license give the same identity relation"
+lean_symbol = "SE.Persistence.Classification.toLicense_identityRel"
 lean_kind = "theorem"
-source_module = "SE.Persistence.Relation.Licence"
-description = "A classification and its licence generate the same identity relation."
+source_module = "SE.Persistence.Relation.License"
+description = "A classification and its license generate the same identity relation."
 
 [theorem.OperatorLevelOnIffExistsClassification]
 order = 75
@@ -759,17 +759,17 @@ cite_id = "PS.THM.OPERATOR_LEVEL_ON_IFF_EXISTS_CLASSIFICATION"
 name = "Operator level on iff exists classification"
 lean_symbol = "SE.Persistence.operatorLevelOn_iff_exists_classification"
 lean_kind = "theorem"
-source_module = "SE.Persistence.Relation.Licence"
-description = "On a given dynamics, a licence agrees with some classification on every step exactly when it is operator-level there."
+source_module = "SE.Persistence.Relation.License"
+description = "On a given dynamics, a license agrees with some classification on every step exactly when it is operator-level there."
 
 [theorem.LicenceExistsLicensedStepWitness]
 order = 76
 id = "LicenceExistsLicensedStepWitness"
 cite_id = "PS.THM.EXISTS_LICENSED_STEP_WITNESS"
-name = "Licence exists licensed step witness"
-lean_symbol = "SE.Persistence.Licence.exists_licensed_step_witness"
+name = "License exists licensed step witness"
+lean_symbol = "SE.Persistence.License.exists_licensed_step_witness"
 lean_kind = "theorem"
-source_module = "SE.Persistence.Relation.Licence"
+source_module = "SE.Persistence.Relation.License"
 description = "If the steps licensed by L₁ do not all lie inside the identity generated by L₂, one specific licensed step of L₁ accounts for the difference."
 
 [theorem.NoClassificationRealizesFirstOnly]
@@ -779,7 +779,7 @@ cite_id = "PS.THM.NO_CLASSIFICATION_REALIZES_FIRST_ONLY"
 name = "No classification realizes first only"
 lean_symbol = "SE.Persistence.no_classification_realizes_firstOnly"
 lean_kind = "theorem"
-source_module = "SE.Persistence.Relation.Licence"
+source_module = "SE.Persistence.Relation.License"
 description = "No classification of the single operator relates 0 and 1 but not 2 and 3 on twoSteps. The identity of firstOnly is not the identity of any classification."
 
 [theorem.NotMemOfForbiddenSymmTransOfIrrefl]

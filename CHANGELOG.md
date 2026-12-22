@@ -49,6 +49,52 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
     eligibility remains the responsibility of Individuation; Persistence retains
     its fixed-carrier semantics.
 
+### Changed
+
+- **Semantic readability (breaking for Lean names; citation IDs unchanged).**
+  Lean identifiers now say what they mean. Every `cite_id`, every
+  `RR.DEFINES` annotation, every registry `id`, and the `Spec.lean`
+  citation inventory are unchanged; each citation ID still names the same
+  declaration. Definitions and theorem statements are unchanged up to the
+  renames below.
+  - `Classification.IsPrs` → `Classification.IsIdentityPreserving` (`PS.DEF.IS_PRS`)
+  - `Classification.IsBrk` → `Classification.IsIdentityBreaking` (`PS.DEF.IS_BRK`)
+  - `Classification.stepRel` → `Classification.preservingStep` (`PS.DEF.STEP_REL`)
+  - `Classification.stepBrk` → `Classification.breakingStep` (`PS.DEF.STEP_BRK`)
+  - `not_isPrs_of_isBrk` → `not_isIdentityPreserving_of_isIdentityBreaking`,
+    `identityRel_eq_of_prs_iff` → `identityRel_eq_of_isIdentityPreserving_iff`,
+    `invariant_of_prs_subset` → `invariant_of_isIdentityPreserving_subset`,
+    `prs_difference_of_nonCollapsing` → `isIdentityPreserving_difference_of_nonCollapsing`,
+    `not_identityRel_of_stepBrk_free` → `not_identityRel_of_breakingStep_free`,
+    `stepBrk_not_separating` → `breakingStep_not_separating`,
+    `applicable_of_isPrs` → `applicable_of_isIdentityPreserving`,
+    `applicable_of_isBrk` → `applicable_of_isIdentityBreaking`, and
+    `survives_of_stepRel` → `survives_of_preservingStep` (all in `Classification`).
+  - Unchanged: the classification values `ign`, `prs`, `brk` (paper notation
+    IGN, PRS, BRK), and `coarse_eq_prs_iff` and `coarse_eq_brk_iff` (where `prs`
+    and `brk` name those values).
+- **American spelling: `Licence` → `License` (breaking for Lean names; citation IDs unchanged).**
+  Citation IDs, `RR.DEFINES` annotations and registry `id`s keep the published `LICENCE` / `Licence` spelling.
+  - Module `SE.Persistence.Relation.Licence` → `SE.Persistence.Relation.License`.
+  - `Licence` → `License`; its members `identityRel`, `identityRel_equivalence`, `OperatorLevelOn`
+    and `exists_licensed_step_witness` keep their names.
+  - `Licence.stepRel` → `License.licensedStep` (`PS.DEF.LICENCE_STEP_REL`), matching
+    `Classification.preservingStep`.
+  - `Classification.toLicence` → `Classification.toLicense`, and likewise `toLicence_identityRel`
+    and `toLicence_operatorLevelOn`; `toLicence_stepRel` → `toLicense_licensedStep`.
+- **Statement parameters.** `Classification` declarations name their parameters
+  `classification`, `transformation`, and `dynamics` instead of `c`, `t`, and
+  `d`. The private pair `(t, false)`, `(t, true)` of the free dynamics keeps
+  `t`. Commitment-calculus notation (`P`, `D`, `E`, `Γ`, `π`) is unchanged.
+- **Parallel English.** Docstrings of the classification, survival, identity
+  relation, breakage, invariance, non-collapse, observability, and observed
+  commitment declarations now state the formal statement with its quantifiers
+  and conditions, using "for every", "there exists at least one ... such that",
+  "if ... then", "if and only if", and "it is not the case that". Registry
+  descriptions follow the new docstrings, and 30 registry display names that
+  were abbreviations (for example "Is prs", "Step brk", "Identity rel") are
+  written out.
+
 ---
 
 ## [0.7.0] - 2026-12-19

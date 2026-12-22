@@ -38,10 +38,10 @@ namespace SE.Persistence
 /--
 A persistence classification over the transformation domain `T`.
 
-`pattern t` is the applicability-and-class pair for `t`.
-`persist` is the declared persistence set. Its relation to the preserving
-transformations is the predicate `Classification.WellFormed`, stated
-separately rather than carried as a field.
+`pattern transformation` is the applicability-and-class pair for
+`transformation`. `persist` is the declared persistence set. Its relation to
+the identity-preserving transformations is the predicate
+`Classification.WellFormed`, stated separately rather than carried as a field.
 -/
 structure Classification (T : Type) where
   /-- Applicability and class: `none` is inapplicable, `some v` is applicable with class `v`. -/
@@ -52,120 +52,178 @@ structure Classification (T : Type) where
 variable {T : Type}
 
 -- RR.DEFINES: PS.DEF.APPLICABLE
-/-- `t` is applicable under `c`. -/
-def Classification.Applicable (c : Classification T) (t : T) : Prop :=
-  c.pattern t ≠ none
+/-- `transformation` is applicable under `classification`. -/
+def Classification.Applicable (classification : Classification T) (transformation : T) :
+    Prop :=
+  classification.pattern transformation ≠ none
 
 -- RR.DEFINES: PS.DEF.IS_PRS
-/-- `t` is applicable and identity-preserving under `c`. -/
-def Classification.IsPrs (c : Classification T) (t : T) : Prop :=
-  c.pattern t = some ClassificationValue.prs
+/-- `transformation` is applicable and identity-preserving under `classification`. -/
+def Classification.IsIdentityPreserving (classification : Classification T)
+    (transformation : T) : Prop :=
+  classification.pattern transformation = some ClassificationValue.prs
 
 -- RR.DEFINES: PS.DEF.IS_BRK
-/-- `t` is applicable and identity-breaking under `c`. -/
-def Classification.IsBrk (c : Classification T) (t : T) : Prop :=
-  c.pattern t = some ClassificationValue.brk
+/-- `transformation` is applicable and identity-breaking under `classification`. -/
+def Classification.IsIdentityBreaking (classification : Classification T)
+    (transformation : T) : Prop :=
+  classification.pattern transformation = some ClassificationValue.brk
 
 -- RR.DEFINES: PS.DEF.WELL_FORMED
-/-- The declared persistence set contains only identity-preserving transformations. -/
-def Classification.WellFormed (c : Classification T) : Prop :=
-  ∀ t, c.persist t → c.IsPrs t
+/--
+For every transformation, if it is in the declared persistence set of
+`classification`, then it is identity-preserving under `classification`.
+-/
+def Classification.WellFormed (classification : Classification T) : Prop :=
+  ∀ transformation,
+    classification.persist transformation →
+      classification.IsIdentityPreserving transformation
 
 -- RR.DEFINES: PS.DEF.COARSE
 /--
 The total three-valued matrix obtained by sending inapplicable to `ign`.
 
-This forgets applicability. `coarse_eq_prs_iff` shows it preserves the
-preserving set.
+This forgets applicability. `coarse_eq_prs_iff` shows that the coarse value is
+`prs` exactly at the identity-preserving transformations.
 -/
-def Classification.coarse (c : Classification T) (t : T) : ClassificationValue :=
-  (c.pattern t).getD ClassificationValue.ign
+def Classification.coarse (classification : Classification T) (transformation : T) :
+    ClassificationValue :=
+  (classification.pattern transformation).getD ClassificationValue.ign
 
 /-- Applicability is decidable, so finite statements can be checked with `decide`. -/
-instance (c : Classification T) (t : T) : Decidable (c.Applicable t) :=
-  inferInstanceAs (Decidable (c.pattern t ≠ none))
+instance (classification : Classification T) (transformation : T) :
+    Decidable (classification.Applicable transformation) :=
+  inferInstanceAs (Decidable (classification.pattern transformation ≠ none))
 
 /-- Preservation is decidable, so finite statements can be checked with `decide`. -/
-instance (c : Classification T) (t : T) : Decidable (c.IsPrs t) :=
-  inferInstanceAs (Decidable (c.pattern t = some ClassificationValue.prs))
+instance (classification : Classification T) (transformation : T) :
+    Decidable (classification.IsIdentityPreserving transformation) :=
+  inferInstanceAs
+    (Decidable (classification.pattern transformation = some ClassificationValue.prs))
 
 /-- Breakage is decidable, so finite statements can be checked with `decide`. -/
-instance (c : Classification T) (t : T) : Decidable (c.IsBrk t) :=
-  inferInstanceAs (Decidable (c.pattern t = some ClassificationValue.brk))
+instance (classification : Classification T) (transformation : T) :
+    Decidable (classification.IsIdentityBreaking transformation) :=
+  inferInstanceAs
+    (Decidable (classification.pattern transformation = some ClassificationValue.brk))
 
 -- RR.DEFINES: PS.THM.APPLICABLE_IFF
-/-- Applicable means some classification exists. -/
-theorem Classification.applicable_iff (c : Classification T) (t : T) :
-    c.Applicable t ↔ ∃ v, c.pattern t = some v := by
+/--
+`transformation` is applicable under `classification` if and only if there
+exists at least one value `v` such that the pattern of `transformation` is
+`some v`.
+-/
+theorem Classification.applicable_iff (classification : Classification T)
+    (transformation : T) :
+    classification.Applicable transformation ↔
+      ∃ v, classification.pattern transformation = some v := by
   unfold Classification.Applicable
-  cases h : c.pattern t with
+  cases h : classification.pattern transformation with
   | none => simp
   | some v => simp
 
-/-- A preserving transformation is applicable. -/
-theorem Classification.applicable_of_isPrs {c : Classification T} {t : T}
-    (h : c.IsPrs t) : c.Applicable t := by
-  unfold Classification.IsPrs at h
+/-- If `transformation` is identity-preserving under `classification`, then it is applicable. -/
+theorem Classification.applicable_of_isIdentityPreserving
+    {classification : Classification T} {transformation : T}
+    (h : classification.IsIdentityPreserving transformation) :
+    classification.Applicable transformation := by
+  unfold Classification.IsIdentityPreserving at h
   unfold Classification.Applicable
   simp [h]
 
-/-- A breaking transformation is applicable. -/
-theorem Classification.applicable_of_isBrk {c : Classification T} {t : T}
-    (h : c.IsBrk t) : c.Applicable t := by
-  unfold Classification.IsBrk at h
+/-- If `transformation` is identity-breaking under `classification`, then it is applicable. -/
+theorem Classification.applicable_of_isIdentityBreaking
+    {classification : Classification T} {transformation : T}
+    (h : classification.IsIdentityBreaking transformation) :
+    classification.Applicable transformation := by
+  unfold Classification.IsIdentityBreaking at h
   unfold Classification.Applicable
   simp [h]
 
 -- RR.DEFINES: PS.THM.NOT_IS_PRS_OF_IS_BRK
-/-- A transformation is not both preserving and breaking. -/
-theorem Classification.not_isPrs_of_isBrk {c : Classification T} {t : T}
-    (h : c.IsBrk t) : ¬ c.IsPrs t := by
-  unfold Classification.IsBrk at h
-  unfold Classification.IsPrs
+/--
+If `transformation` is identity-breaking under `classification`, then it is not
+the case that `transformation` is identity-preserving under `classification`.
+-/
+theorem Classification.not_isIdentityPreserving_of_isIdentityBreaking
+    {classification : Classification T} {transformation : T}
+    (h : classification.IsIdentityBreaking transformation) :
+    ¬ classification.IsIdentityPreserving transformation := by
+  unfold Classification.IsIdentityBreaking at h
+  unfold Classification.IsIdentityPreserving
   rw [h]
   simp
 
-/-- An inapplicable transformation has coarse value `ign`. -/
-theorem Classification.coarse_of_pattern_none {c : Classification T} {t : T}
-    (h : c.pattern t = none) : c.coarse t = ClassificationValue.ign := by
+/-- If `transformation` is inapplicable under `classification`, then its coarse value is `ign`. -/
+theorem Classification.coarse_of_pattern_none
+    {classification : Classification T} {transformation : T}
+    (h : classification.pattern transformation = none) :
+    classification.coarse transformation = ClassificationValue.ign := by
   unfold Classification.coarse
   rw [h]
   rfl
 
-/-- An applicable transformation keeps its value under the coarse matrix. -/
-theorem Classification.coarse_of_pattern_some {c : Classification T} {t : T}
-    {v : ClassificationValue} (h : c.pattern t = some v) : c.coarse t = v := by
+/-- If the pattern of `transformation` is `some v`, then its coarse value is `v`. -/
+theorem Classification.coarse_of_pattern_some
+    {classification : Classification T} {transformation : T}
+    {v : ClassificationValue} (h : classification.pattern transformation = some v) :
+    classification.coarse transformation = v := by
   unfold Classification.coarse
   rw [h]
   rfl
 
 -- RR.DEFINES: PS.THM.COARSE_EQ_PRS_IFF
-/-- The coarse matrix preserves exactly the preserving set. -/
-theorem Classification.coarse_eq_prs_iff (c : Classification T) (t : T) :
-    c.coarse t = ClassificationValue.prs ↔ c.IsPrs t := by
-  unfold Classification.coarse Classification.IsPrs
-  cases h : c.pattern t with
+/--
+The coarse value of `transformation` under `classification` is `prs` if and
+only if `transformation` is identity-preserving under `classification`.
+-/
+theorem Classification.coarse_eq_prs_iff (classification : Classification T)
+    (transformation : T) :
+    classification.coarse transformation = ClassificationValue.prs ↔
+      classification.IsIdentityPreserving transformation := by
+  unfold Classification.coarse Classification.IsIdentityPreserving
+  cases h : classification.pattern transformation with
   | none => simp
   | some v => cases v <;> simp
 
-/-- The coarse matrix preserves exactly the breaking set. -/
-theorem Classification.coarse_eq_brk_iff (c : Classification T) (t : T) :
-    c.coarse t = ClassificationValue.brk ↔ c.IsBrk t := by
-  unfold Classification.coarse Classification.IsBrk
-  cases h : c.pattern t with
+/--
+The coarse value of `transformation` under `classification` is `brk` if and
+only if `transformation` is identity-breaking under `classification`.
+-/
+theorem Classification.coarse_eq_brk_iff (classification : Classification T)
+    (transformation : T) :
+    classification.coarse transformation = ClassificationValue.brk ↔
+      classification.IsIdentityBreaking transformation := by
+  unfold Classification.coarse Classification.IsIdentityBreaking
+  cases h : classification.pattern transformation with
   | none => simp
   | some v => cases v <;> simp
 
-/-- Equal patterns have equal coarse values. -/
-theorem Classification.coarse_eq_of_pattern_eq {c c' : Classification T}
-    (h : ∀ t, c.pattern t = c'.pattern t) (t : T) :
-    c.coarse t = c'.coarse t := by
+/--
+If for every transformation the patterns of `classification` and
+`classification'` are equal, then for every transformation their coarse values
+are equal.
+-/
+theorem Classification.coarse_eq_of_pattern_eq
+    {classification classification' : Classification T}
+    (h : ∀ transformation,
+      classification.pattern transformation = classification'.pattern transformation)
+    (transformation : T) :
+    classification.coarse transformation = classification'.coarse transformation := by
   unfold Classification.coarse
-  rw [h t]
+  rw [h transformation]
 
-/-- Distinct coarse rows force distinct patterns. -/
-theorem Classification.pattern_ne_of_coarse_ne {c c' : Classification T}
-    (h : ∃ t, c.coarse t ≠ c'.coarse t) : ∃ t, c.pattern t ≠ c'.pattern t := by
+/--
+If there exists at least one transformation at which the coarse values of
+`classification` and `classification'` differ, then there exists at least one
+transformation at which their patterns differ.
+-/
+theorem Classification.pattern_ne_of_coarse_ne
+    {classification classification' : Classification T}
+    (h : ∃ transformation,
+      classification.coarse transformation ≠ classification'.coarse transformation) :
+    ∃ transformation,
+      classification.pattern transformation ≠ classification'.pattern transformation := by
   rcases h with ⟨t, ht⟩
   refine ⟨t, fun heq => ht ?_⟩
   unfold Classification.coarse

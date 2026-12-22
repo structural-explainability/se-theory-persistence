@@ -90,19 +90,20 @@ example : ∃ t, P1.pattern t ≠ P2.pattern t :=
   Classification.pattern_ne_of_coarse_ne ⟨.a, by decide⟩
 
 -- The preserving and breaking sets are read off the coarse matrix.
-example : P1.IsPrs .a := by decide
-example : P1.IsBrk .b := by decide
-example : ¬ P2.IsPrs .a := by decide
+example : P1.IsIdentityPreserving .a := by decide
+example : P1.IsIdentityBreaking .b := by decide
+example : ¬ P2.IsIdentityPreserving .a := by decide
 example : P1.coarse .a = .prs := rfl
-example : (P1.coarse .b = .brk) ↔ P1.IsBrk .b := Classification.coarse_eq_brk_iff P1 .b
+example : (P1.coarse .b = .brk) ↔ P1.IsIdentityBreaking .b :=
+  Classification.coarse_eq_brk_iff P1 .b
 
 -- A transformation is not both preserving and breaking.
-example : ¬ (P1.IsPrs .a ∧ P1.IsBrk .a) := fun ⟨h1, h2⟩ =>
-  Classification.not_isPrs_of_isBrk h2 h1
+example : ¬ (P1.IsIdentityPreserving .a ∧ P1.IsIdentityBreaking .a) := fun ⟨h1, h2⟩ =>
+  Classification.not_isIdentityPreserving_of_isIdentityBreaking h2 h1
 
 -- Preserving and breaking transformations are applicable.
-example : P1.Applicable .a := Classification.applicable_of_isPrs (by decide)
-example : P1.Applicable .b := Classification.applicable_of_isBrk (by decide)
+example : P1.Applicable .a := Classification.applicable_of_isIdentityPreserving (by decide)
+example : P1.Applicable .b := Classification.applicable_of_isIdentityBreaking (by decide)
 
 -- A classification whose declared persistence set is empty is well formed.
 example : P1.WellFormed := fun _ h => h.elim

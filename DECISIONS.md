@@ -42,7 +42,7 @@ A reader might equate survival with identity, or read a breaking step as separat
 
 `Classification.survives_ne_identityRel_free` shows survival is strictly weaker than the identity relation: for a preserving transformation on the free dynamics, a pair survives forward, does not survive backward, and is identity-related backward.
 
-`Classification.stepBrk_not_separating` shows that some classification and dynamics have a breaking step between states that are also identity-related.
+`Classification.breakingStep_not_separating` shows that some classification and dynamics have a breaking step between states that are also identity-related.
 
 #### Rules
 

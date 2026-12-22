@@ -49,10 +49,14 @@ def SeparatedBy (π : C → O) : C → C → Prop :=
   fun x y => π x ≠ π y
 
 -- RR.DEFINES: PS.THM.PRESENTATION_SOUND_IFF_CONSISTENT
-/-- Soundness of a presentation is consistency with the pairs it separates. -/
-theorem Classification.presentationSound_iff_consistent (c : Classification T)
-    (d : Dynamics T C) (π : C → O) :
-    c.PresentationSound d π ↔ Consistent (c.stepRel d) (SeparatedBy π) := by
+/--
+`π` is sound for `classification` on `dynamics` if and only if the
+identity-preserving steps are consistent with the pairs that `π` separates.
+-/
+theorem Classification.presentationSound_iff_consistent (classification : Classification T)
+    (dynamics : Dynamics T C) (π : C → O) :
+    classification.PresentationSound dynamics π ↔
+      Consistent (classification.preservingStep dynamics) (SeparatedBy π) := by
   constructor
   · intro h x y hne hg
     exact hne (h x y hg)
@@ -61,31 +65,37 @@ theorem Classification.presentationSound_iff_consistent (c : Classification T)
 
 -- RR.DEFINES: PS.THM.PRESENTATION_COMPLETE_IFF_REQUIRED
 /--
-Completeness of a presentation is: every pair it does not separate is required
-to be identical.
+`π` is complete for `classification` on `dynamics` if and only if for every `x`
+and `y`: if `π x = π y`, then `x` and `y` are required to be identical by the
+identity-preserving steps.
 -/
-theorem Classification.presentationComplete_iff_required (c : Classification T)
-    (d : Dynamics T C) (π : C → O) :
-    c.PresentationComplete d π ↔
-      ∀ x y, π x = π y → Required (c.stepRel d) x y :=
+theorem Classification.presentationComplete_iff_required (classification : Classification T)
+    (dynamics : Dynamics T C) (π : C → O) :
+    classification.PresentationComplete dynamics π ↔
+      ∀ x y, π x = π y → Required (classification.preservingStep dynamics) x y :=
   Iff.rfl
 
 -- RR.DEFINES: PS.THM.FORBIDDEN_OF_SEPARATED
-/-- A pair a presentation separates is forbidden to be identical. -/
-theorem Classification.forbidden_of_separated (c : Classification T)
-    (d : Dynamics T C) {π : C → O} {x y : C} (h : π x ≠ π y) :
-    Forbidden (c.stepRel d) (SeparatedBy π) x y :=
+/--
+If `π x ≠ π y`, then `x` and `y` are forbidden to be identical under the
+identity-preserving steps of `classification` and the pairs that `π` separates.
+-/
+theorem Classification.forbidden_of_separated (classification : Classification T)
+    (dynamics : Dynamics T C) {π : C → O} {x y : C} (h : π x ≠ π y) :
+    Forbidden (classification.preservingStep dynamics) (SeparatedBy π) x y :=
   forbidden_of_distinct h
 
 -- RR.DEFINES: PS.THM.TWO_PRESENTATIONS_SOUND_IFF
 /--
-Two presentations are both sound exactly when the preserving steps are
-consistent with the pairs that either one separates.
+`π` and `π'` are both sound for `classification` on `dynamics` if and only if
+the identity-preserving steps are consistent with the pairs that `π` or `π'`
+separates.
 -/
-theorem Classification.two_presentations_sound_iff (c : Classification T)
-    (d : Dynamics T C) (π : C → O) (π' : C → O') :
-    (c.PresentationSound d π ∧ c.PresentationSound d π') ↔
-      Consistent (c.stepRel d)
+theorem Classification.two_presentations_sound_iff (classification : Classification T)
+    (dynamics : Dynamics T C) (π : C → O) (π' : C → O') :
+    (classification.PresentationSound dynamics π ∧
+        classification.PresentationSound dynamics π') ↔
+      Consistent (classification.preservingStep dynamics)
         (fun x y => SeparatedBy π x y ∨ SeparatedBy π' x y) := by
   rw [consistent_union_iff, Classification.presentationSound_iff_consistent,
     Classification.presentationSound_iff_consistent]

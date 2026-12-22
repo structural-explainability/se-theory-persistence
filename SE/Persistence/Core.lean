@@ -14,7 +14,7 @@ public import SE.Persistence.Relation.Breakage
 public import SE.Persistence.Relation.Invariance
 public import SE.Persistence.Relation.NonCollapse
 public import SE.Persistence.Relation.Observability
-public import SE.Persistence.Relation.Licence
+public import SE.Persistence.Relation.License
 public import SE.Persistence.Commitment.Consistency
 public import SE.Persistence.Commitment.Status
 public import SE.Persistence.Commitment.Cardinality

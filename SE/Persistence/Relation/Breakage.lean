@@ -29,22 +29,32 @@ namespace SE.Persistence
 variable {T C : Type}
 
 -- RR.DEFINES: PS.DEF.STEP_BRK
-/-- One step of a breaking transformation of `c`. -/
-def Classification.stepBrk (c : Classification T) (d : Dynamics T C) :
-    C → C → Prop :=
-  fun x y => ∃ t, c.IsBrk t ∧ d.step t x y
+/--
+`breakingStep x y`: there exists at least one transformation that is
+identity-breaking under `classification` and such that `dynamics` relates `x`
+to `y` by one step of it.
+-/
+def Classification.breakingStep (classification : Classification T)
+    (dynamics : Dynamics T C) : C → C → Prop :=
+  fun x y => ∃ transformation,
+    classification.IsIdentityBreaking transformation ∧ dynamics.step transformation x y
 
 -- RR.DEFINES: PS.THM.NOT_IDENTITY_REL_OF_STEP_BRK_FREE
-/-- On the free dynamics, a breaking step separates its endpoints. -/
-theorem Classification.not_identityRel_of_stepBrk_free (c : Classification T)
-    {x y : T × Bool} (h : c.stepBrk (freeDynamics T) x y) :
-    ¬ c.identityRel (freeDynamics T) x y := by
+/--
+On the free dynamics, for every `x` and `y`: if there is an identity-breaking
+step from `x` to `y` under `classification`, then it is not the case that `x`
+and `y` are identity-related under `classification`.
+-/
+theorem Classification.not_identityRel_of_breakingStep_free
+    (classification : Classification T)
+    {x y : T × Bool} (h : classification.breakingStep (freeDynamics T) x y) :
+    ¬ classification.identityRel (freeDynamics T) x y := by
   obtain ⟨t, hb, hx, hy⟩ := h
   subst hx
   subst hy
   intro hid
-  exact Classification.not_isPrs_of_isBrk hb
-    ((Classification.identityRel_free_iff c t).1 hid)
+  exact Classification.not_isIdentityPreserving_of_isIdentityBreaking hb
+    ((Classification.identityRel_free_iff classification t).1 hid)
 
 end
 
