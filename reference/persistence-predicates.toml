@@ -379,3 +379,93 @@ lean_symbol = "SE.Persistence.Contradicted"
 lean_kind = "def"
 source_module = "SE.Persistence.Commitment.Closure"
 description = "The generated class of x is contradicted: it contains a pair asserted distinct. A local account of where a contradiction among commitments lies."
+
+[predicate.Joins]
+order = 38
+id = "Joins"
+cite_id = "PS.DEF.JOINS"
+name = "Joins"
+lean_symbol = "SE.Persistence.Joins"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "The pair (u, v) joins the classes of x and y: one of u, v is generated-identical to x and the other to y."
+
+[predicate.CarriesDistinction]
+order = 39
+id = "CarriesDistinction"
+cite_id = "PS.DEF.CARRIES_DISTINCTION"
+name = "Carries a distinction"
+lean_symbol = "SE.Persistence.CarriesDistinction"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "The link (u, v) carries a distinction between x and y: one endpoint of the link is generated-identical to one of x, y, and the other endpoint is a transferred distinction from the other."
+
+[predicate.SameAnswers]
+order = 40
+id = "SameAnswers"
+cite_id = "PS.DEF.SAME_ANSWERS"
+name = "Same answers"
+lean_symbol = "SE.Persistence.SameAnswers"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Query"
+description = "E and E' answer every query of S the same way."
+
+[predicate.SettledByAnswers]
+order = 41
+id = "SettledByAnswers"
+cite_id = "PS.DEF.SETTLED_BY_ANSWERS"
+name = "Settled by answers"
+lean_symbol = "SE.Persistence.SettledByAnswers"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Query"
+description = "The answers of E to the queries S settle whether x ~ y: every admissible relation giving the same answers agrees with E on the pair."
+
+[predicate.MaySettle]
+order = 42
+id = "MaySettle"
+cite_id = "PS.DEF.MAY_SETTLE"
+name = "May settle"
+lean_symbol = "SE.Persistence.MaySettle"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Query"
+description = "The queries S may settle whether x ~ y: the answers of some admissible relation do."
+
+[predicate.GuaranteesSettlement]
+order = 43
+id = "GuaranteesSettlement"
+cite_id = "PS.DEF.GUARANTEES_SETTLEMENT"
+name = "Guarantees settlement"
+lean_symbol = "SE.Persistence.GuaranteesSettlement"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Query"
+description = "The queries S guarantee settlement of whether x ~ y: the answers of every admissible relation settle it. This holds vacuously when no relation is admissible."
+
+[predicate.AnsweredSame]
+order = 44
+id = "AnsweredSame"
+cite_id = "PS.DEF.ANSWERED_SAME"
+name = "Answered same"
+lean_symbol = "SE.Persistence.AnsweredSame"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Query"
+description = "P together with the queries E answers \"same\"."
+
+[predicate.AnsweredDistinct]
+order = 45
+id = "AnsweredDistinct"
+cite_id = "PS.DEF.ANSWERED_DISTINCT"
+name = "Answered distinct"
+lean_symbol = "SE.Persistence.AnsweredDistinct"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Query"
+description = "D together with the queries E answers \"distinct\"."
+
+[predicate.ThroughTwo]
+order = 46
+id = "ThroughTwo"
+cite_id = "PS.DEF.THROUGH_TWO"
+name = "Indirect queries through a third state"
+lean_symbol = "SE.Persistence.throughTwo"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Query"
+description = "The two queries (0, 2) and (2, 1) on three states: the pair (0, 1) asked indirectly."

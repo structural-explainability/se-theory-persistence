@@ -31,6 +31,7 @@ public_modules = [
     # Get-ChildItem .\SE\Persistence -Recurse -Filter *.lean |
     # ForEach-Object { $_.FullName.Substring((Get-Location).Path.Length + 1) } |
     # Sort-Object
+    "SE.Persistence.Commitment.Addition",
     "SE.Persistence.Commitment.Branching",
     "SE.Persistence.Commitment.Cardinality",
     "SE.Persistence.Commitment.Closure",
@@ -38,6 +39,7 @@ public_modules = [
     "SE.Persistence.Commitment.Consistency",
     "SE.Persistence.Commitment.Interpretation",
     "SE.Persistence.Commitment.Observed",
+    "SE.Persistence.Commitment.Query",
     "SE.Persistence.Commitment.Status",
     "SE.Persistence.Conformance",
     "SE.Persistence.Core",

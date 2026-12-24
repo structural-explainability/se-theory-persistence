@@ -13,6 +13,29 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.9.0] - 2026-12-24
+
+### Added
+
+- **Adding one commitment** (`SE.Persistence.Commitment.Addition`): `Joins` (`PS.DEF.JOINS`) and
+  `CarriesDistinction` (`PS.DEF.CARRIES_DISTINCTION`), with exact conditions for one added commitment to settle an
+  undetermined pair. Asserting two states the same can establish that two others are distinct
+  (`forbidden_extend_same_iff`, `exists_same_commitment_forbids`); the research plan's R4.4 had omitted this case.
+- **Settling a pair by queries** (`SE.Persistence.Commitment.Query`): `MaySettle` and `GuaranteesSettlement` separate
+  queries whose answers may settle a claim from queries that settle it whatever the admissible answers. With no limit
+  on the number of individuals, a guarantee needs a query joining the two classes
+  (`guaranteesSettlement_iff_exists_joins`). With at most two individuals, indirect queries can suffice
+  (`guaranteesSettlement_twoClasses_iff`). With three, neither rule is exact
+  (`threeClasses_connected_not_guarantees`, `threeClasses_guarantees_not_joins`); a characterization is open.
+  Queries are fixed in advance and answered truthfully.
+- Existing definitions are unchanged. Examples in `SETest.Persistence.Addition` and `SETest.Persistence.Query`.
+
+### Changed
+
+- Updated the shared Lean workflows, `rel.ps1`, and Markdown lint settings.
+
+---
+
 ## [0.8.0] - 2026-12-21
 
 ### Added
@@ -439,7 +462,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.9.0
 [0.8.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.8.0
 [0.7.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.7.0
 [0.6.1]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.6.1

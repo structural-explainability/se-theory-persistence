@@ -921,3 +921,163 @@ lean_symbol = "SE.Persistence.pathDistinct_open_by_closure"
 lean_kind = "theorem"
 source_module = "SE.Persistence.Commitment.Closure"
 description = "With 0 and 1 and 1 and 2 asserted distinct and no same-commitments, the closure neither identifies nor separates 0 and 2, yet with at most two classes they are forced identical."
+
+[theorem.RequiredExtendIff]
+order = 92
+id = "RequiredExtendIff"
+cite_id = "PS.THM.REQUIRED_EXTEND_IFF"
+name = "Required after adding a same-commitment"
+lean_symbol = "SE.Persistence.required_extend_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "R4.4a: after adding u ~ v, a pair is required exactly when it was required before or the link joins its classes. No hypothesis on the commitments."
+
+[theorem.TransferredDistinctExtendDistinctIff]
+order = 93
+id = "TransferredDistinctExtendDistinctIff"
+cite_id = "PS.THM.TRANSFERRED_DISTINCT_EXTEND_DISTINCT_IFF"
+name = "Transferred distinction after adding a distinct-commitment"
+lean_symbol = "SE.Persistence.transferredDistinct_extend_distinct_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "After adding u ≠ v, a pair is a transferred distinction exactly when it was one before or the new pair joins its classes. No hypothesis on the commitments."
+
+[theorem.ForbiddenExtendDistinctIff]
+order = 94
+id = "ForbiddenExtendDistinctIff"
+cite_id = "PS.THM.FORBIDDEN_EXTEND_DISTINCT_IFF"
+name = "Forbidden after adding a distinct-commitment"
+lean_symbol = "SE.Persistence.forbidden_extend_distinct_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "R4.4b: when the commitments remain consistent after adding u ≠ v, a pair is forbidden exactly when it was forbidden before or the new pair joins its classes."
+
+[theorem.ForbiddenExtendSameIff]
+order = 95
+id = "ForbiddenExtendSameIff"
+cite_id = "PS.THM.FORBIDDEN_EXTEND_SAME_IFF"
+name = "Forbidden after adding a same-commitment"
+lean_symbol = "SE.Persistence.forbidden_extend_same_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "R4.4c: when the commitments remain consistent after adding u ~ v, a pair is forbidden exactly when it was forbidden before or the link carries a distinction between its members."
+
+[theorem.NotUndeterminedExtendSameIff]
+order = 96
+id = "NotUndeterminedExtendSameIff"
+cite_id = "PS.THM.NOT_UNDETERMINED_EXTEND_SAME_IFF"
+name = "When a same-commitment settles a pair"
+lean_symbol = "SE.Persistence.not_undetermined_extend_same_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "R4.4 corrected: when the commitments remain consistent, adding u ~ v settles an undetermined pair exactly when the link joins its classes, which requires it, or carries a distinction between its members, which forbids it."
+
+[theorem.NotUndeterminedExtendDistinctIff]
+order = 97
+id = "NotUndeterminedExtendDistinctIff"
+cite_id = "PS.THM.NOT_UNDETERMINED_EXTEND_DISTINCT_IFF"
+name = "When a distinct-commitment settles a pair"
+lean_symbol = "SE.Persistence.not_undetermined_extend_distinct_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "When the commitments remain consistent, adding u ≠ v settles an undetermined pair exactly when the new pair joins its classes, which forbids it. It never makes the pair required."
+
+[theorem.ExistsSameCommitmentForbids]
+order = 98
+id = "ExistsSameCommitmentForbids"
+cite_id = "PS.THM.EXISTS_SAME_COMMITMENT_FORBIDS"
+name = "A same-commitment can forbid another pair"
+lean_symbol = "SE.Persistence.exists_same_commitment_forbids"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Addition"
+description = "Learning that two states are the same can establish that two others are distinct. On three states with 1 ≠ 2 asserted, (0, 1) is undetermined; adding 0 ~ 2 keeps the commitments consistent and forbids it. The case omitted from R4.4 as first stated."
+
+[theorem.MaySettleOfGuarantees]
+order = 99
+id = "MaySettleOfGuarantees"
+cite_id = "PS.THM.MAY_SETTLE_OF_GUARANTEES"
+name = "A guarantee gives a possibility"
+lean_symbol = "SE.Persistence.GuaranteesSettlement.maySettle"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "When some relation is admissible, a guarantee of settlement gives a possibility of it."
+
+[theorem.GuaranteesSettlementMono]
+order = 100
+id = "GuaranteesSettlementMono"
+cite_id = "PS.THM.GUARANTEES_SETTLEMENT_MONO"
+name = "More queries keep a guarantee"
+lean_symbol = "SE.Persistence.GuaranteesSettlement.mono"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "Asking more queries, or having fewer admissible relations, keeps a guarantee."
+
+[theorem.AdmissibleAnsweredIff]
+order = 101
+id = "AdmissibleAnsweredIff"
+cite_id = "PS.THM.ADMISSIBLE_ANSWERED_IFF"
+name = "Answers are commitments"
+lean_symbol = "SE.Persistence.admissible_answered_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "The admissible relations giving the same answers as E are exactly those admissible once the answers of E are added as commitments."
+
+[theorem.SettledByAnswersIff]
+order = 102
+id = "SettledByAnswersIff"
+cite_id = "PS.THM.SETTLED_BY_ANSWERS_IFF"
+name = "Settled by answers iff required or forbidden"
+lean_symbol = "SE.Persistence.settledByAnswers_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "The answers of an admissible E settle whether x ~ y exactly when, with those answers added as commitments, the pair is required or forbidden."
+
+[theorem.GuaranteesSettlementIffExistsJoins]
+order = 103
+id = "GuaranteesSettlementIffExistsJoins"
+cite_id = "PS.THM.GUARANTEES_SETTLEMENT_IFF_EXISTS_JOINS"
+name = "Guaranteed settlement needs a joining query"
+lean_symbol = "SE.Persistence.guaranteesSettlement_iff_exists_joins"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "R4.7a: with no limit on the number of individuals, a set of queries guarantees settlement of an undetermined claim x ~ y exactly when it asks some pair that joins the classes of x and y: the claim itself, up to what is already required. The two relations that show necessity are the identity P generates and the one generated after adding x ~ y. They differ only on pairs joining the two classes."
+
+[theorem.ExistsMaySettleNotGuarantees]
+order = 104
+id = "ExistsMaySettleNotGuarantees"
+cite_id = "PS.THM.EXISTS_MAY_SETTLE_NOT_GUARANTEES"
+name = "May settle without a guarantee"
+lean_symbol = "SE.Persistence.exists_maySettle_not_guarantees"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "R4.7b: queries may settle a claim without guaranteeing it. Asking (0, 2) and (2, 1) settles 0 ~ 1 when both answers are \"same\", and leaves it open when both are \"distinct\"."
+
+[theorem.GuaranteesSettlementTwoClassesIff]
+order = 105
+id = "GuaranteesSettlementTwoClassesIff"
+cite_id = "PS.THM.GUARANTEES_SETTLEMENT_TWO_CLASSES_IFF"
+name = "Guaranteed settlement with two classes"
+lean_symbol = "SE.Persistence.guaranteesSettlement_twoClasses_iff"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "R4.7c: with at most two individuals, a set of queries guarantees settlement of x ~ y exactly when the same-commitments, the distinct-commitments and the queried pairs together connect x to y. Some interpretation is assumed to exist; otherwise the guarantee holds vacuously."
+
+[theorem.ThreeClassesConnectedNotGuarantees]
+order = 106
+id = "ThreeClassesConnectedNotGuarantees"
+cite_id = "PS.THM.THREE_CLASSES_CONNECTED_NOT_GUARANTEES"
+name = "With three classes, connection does not guarantee settlement"
+lean_symbol = "SE.Persistence.threeClasses_connected_not_guarantees"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "R4.7d, first half: with at most three individuals, connecting x to y by queries does not guarantee settlement. Both indirect answers may be \"distinct\"."
+
+[theorem.ThreeClassesGuaranteesNotJoins]
+order = 107
+id = "ThreeClassesGuaranteesNotJoins"
+cite_id = "PS.THM.THREE_CLASSES_GUARANTEES_NOT_JOINS"
+name = "With three classes, indirect queries can guarantee settlement"
+lean_symbol = "SE.Persistence.threeClasses_guarantees_not_joins"
+lean_kind = "theorem"
+source_module = "SE.Persistence.Commitment.Query"
+description = "R4.7d, second half: with at most three individuals, queries can guarantee settlement of an open claim without asking it directly. On four states, 2, and only 2, is asserted distinct from each other state, so 0, 1 and 3 fall into two classes, and asking (0, 3) and (1, 3) decides 0 ~ 1."
