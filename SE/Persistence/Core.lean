@@ -23,6 +23,7 @@ public import SE.Persistence.Commitment.Compare
 public import SE.Persistence.Commitment.Interpretation
 public import SE.Persistence.Commitment.Observed
 public import SE.Persistence.Commitment.Closure
+public import SE.Persistence.Commitment.Finite
 public import SE.Persistence.Commitment.Addition
 public import SE.Persistence.Commitment.Query
 

@@ -17,6 +17,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   updated after every push.
 - Introduction and recommended starting points for the Leanguish pages,
   in `reference/leanguish.toml`.
+- **Finite commitment checks** (`SE.Persistence.Commitment.Finite`): `requiredCheck`,
+  `consistentCheck`, `forbiddenCheck`, and `undeterminedCheck` compute the commitment
+  statuses from finite lists of pairs. Each is proved to agree with its definition for
+  every pair of lists, including inconsistent commitments.
+  Existing definitions are unchanged. Examples in `SETest.Persistence.Finite`.
 
 ---
 

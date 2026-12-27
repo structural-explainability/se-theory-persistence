@@ -79,3 +79,63 @@ lean_symbol = "SE.Persistence.firstOnly"
 lean_kind = "def"
 source_module = "SE.Persistence.Relation.License"
 description = "The license that licenses only steps that start at 0."
+
+[vocabulary.ClassLabel]
+order = 8
+id = "ClassLabel"
+cite_id = "PS.DEF.CLASS_LABEL"
+name = "Class label"
+lean_symbol = "SE.Persistence.classLabel"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Finite"
+description = "The label of x after a list of relabelings, applied from the end of the list to the front."
+
+[vocabulary.MergeLabels]
+order = 9
+id = "MergeLabels"
+cite_id = "PS.DEF.MERGE_LABELS"
+name = "Merge labels"
+lean_symbol = "SE.Persistence.mergeLabels"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Finite"
+description = "The relabelings that merge the classes joined by a list of same-commitments."
+
+[vocabulary.RequiredCheck]
+order = 10
+id = "RequiredCheck"
+cite_id = "PS.DEF.REQUIRED_CHECK"
+name = "Required check"
+lean_symbol = "SE.Persistence.requiredCheck"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Finite"
+description = "Check whether listed same-commitments require x and y to be identical."
+
+[vocabulary.ConsistentCheck]
+order = 11
+id = "ConsistentCheck"
+cite_id = "PS.DEF.CONSISTENT_CHECK"
+name = "Consistent check"
+lean_symbol = "SE.Persistence.consistentCheck"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Finite"
+description = "Check whether no listed distinct-commitment lies inside a generated class."
+
+[vocabulary.ForbiddenCheck]
+order = 12
+id = "ForbiddenCheck"
+cite_id = "PS.DEF.FORBIDDEN_CHECK"
+name = "Forbidden check"
+lean_symbol = "SE.Persistence.forbiddenCheck"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Finite"
+description = "Check whether listed commitments forbid x and y to be identical. Every pair passes when the commitments are inconsistent."
+
+[vocabulary.UndeterminedCheck]
+order = 13
+id = "UndeterminedCheck"
+cite_id = "PS.DEF.UNDETERMINED_CHECK"
+name = "Undetermined check"
+lean_symbol = "SE.Persistence.undeterminedCheck"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Finite"
+description = "Check whether listed commitments neither require nor forbid x and y."

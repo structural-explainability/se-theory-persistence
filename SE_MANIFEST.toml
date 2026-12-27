@@ -61,6 +61,7 @@ includes = [
     "identity breakage relations",
     "identity-commitment calculus over asserted-same and asserted-distinct pairs",
     "identity-commitment consistency and required, forbidden, and undetermined judgments",
+    "verified finite checks for identity-commitment consistency and statuses",
     "identity-commitment comparison, branching, cardinality, and observational consequences",
     "persistence invariants",
     "persistence equivalence",

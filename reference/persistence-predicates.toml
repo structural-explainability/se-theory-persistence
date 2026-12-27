@@ -469,3 +469,13 @@ lean_symbol = "SE.Persistence.throughTwo"
 lean_kind = "def"
 source_module = "SE.Persistence.Commitment.Query"
 description = "The two queries (0, 2) and (2, 1) on three states: the pair (0, 1) asked indirectly."
+
+[predicate.Listed]
+order = 47
+id = "Listed"
+cite_id = "PS.DEF.LISTED"
+name = "Listed pairs"
+lean_symbol = "SE.Persistence.Listed"
+lean_kind = "def"
+source_module = "SE.Persistence.Commitment.Finite"
+description = "The relation that holds of exactly the pairs in a list."

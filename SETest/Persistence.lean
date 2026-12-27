@@ -8,6 +8,7 @@ import SETest.Persistence.NonCollapse
 import SETest.Persistence.Survival
 import SETest.Persistence.Commitment
 import SETest.Persistence.Closure
+import SETest.Persistence.Finite
 import SETest.Persistence.Addition
 import SETest.Persistence.Query
 

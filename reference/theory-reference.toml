@@ -35,6 +35,7 @@ public_modules = [
     "SE.Persistence.Commitment.Branching",
     "SE.Persistence.Commitment.Cardinality",
     "SE.Persistence.Commitment.Closure",
+    "SE.Persistence.Commitment.Finite",
     "SE.Persistence.Commitment.Compare",
     "SE.Persistence.Commitment.Consistency",
     "SE.Persistence.Commitment.Interpretation",
