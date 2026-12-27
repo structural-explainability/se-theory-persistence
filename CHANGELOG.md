@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.10.0] - 2026-12-27
+
 ### Added
 
 - Leanguish pages on the documentation site, one for each Lean file,
@@ -474,7 +478,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.10.0
 [0.9.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.9.0
 [0.8.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.8.0
 [0.7.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.7.0
