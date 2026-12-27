@@ -1,0 +1,51 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+An entity may undergo substantial changes while continuing to be regarded as
+the same entity. A machine, for example, may be repaired repeatedly over its
+operating life, raising questions about which changes preserve its identity
+and which constitute its replacement.
+
+Persistence theory formalizes identity continuation and breakage under
+stated criteria, and investigates the consequences of commitments that
+entities are the same or distinct. It distinguishes conclusions that those
+commitments require, conclusions that they forbid, and conclusions that
+remain undetermined.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.Persistence.Generated",
+    "SE.Persistence.Consistent",
+    "SE.Persistence.consistent_iff_exists_admissible",
+    "SE.Persistence.Required",
+    "SE.Persistence.Forbidden",
+    "SE.Persistence.Undetermined",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.Persistence.required_iff_forall_admissible",
+    "SE.Persistence.undetermined_iff",
+    "SE.Persistence.Classification.identityRel",
+    "SE.Persistence.guaranteesSettlement_iff_exists_joins",
+]
