@@ -176,7 +176,7 @@ id = "SymmStep"
 cite_id = "PS.DEF.SYMM_STEP"
 name = "Symmetric step"
 lean_symbol = "SE.Persistence.SymmStep"
-lean_kind = "def"
+lean_kind = "abbrev"
 source_module = "SE.Persistence.Commitment.Consistency"
 description = "One asserted pair of r, used in either direction."
 

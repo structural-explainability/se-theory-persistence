@@ -27,6 +27,12 @@ Not proved here: for a fixed `k` of at least three, deciding whether such a map
 exists for given finite `(P, D)` is graph `k`-colouring, which is NP-complete
 in general. With `k = 2` it is a bipartiteness check.
 
+The theorems `two_classes_even_forces_same` and `two_classes_odd_forces_distinct`
+are the parity argument for two-colorings of a graph, applied after merging the
+items that are required to be the same. In Mathlib, compare
+`SimpleGraph.Coloring.even_length_iff_congr` and
+`SimpleGraph.Coloring.odd_length_iff_not_congr`.
+
 A limit on the number of classes is a claim about the individuals, not about the
 records or the audit. Where such a limit comes from is a question for the
 individuation of the kind concerned; this module only derives consequences.

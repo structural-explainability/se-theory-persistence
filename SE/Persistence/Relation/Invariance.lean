@@ -23,6 +23,10 @@ Generated equivalence is its kernel for the family of all step invariants.
 Preservation and completeness are separate relational inclusions; no carrier
 or identity basis interpretation is supplied here.
 
+`observationalEquivalence` is the intersection of the kernels of the
+observables: each observable relates the states on which it agrees. In Mathlib,
+compare `Setoid.ker`.
+
 Main result: invariance under the preserving steps is the same as respecting
 the identity relation `~_P`. Invariants are exactly the properties that cannot
 tell identity-related states apart.

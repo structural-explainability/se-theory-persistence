@@ -109,8 +109,8 @@ used in either direction. -/
 
 -- RR.DEFINES: PS.DEF.SYMM_STEP
 /-- One asserted pair of `r`, used in either direction. -/
-def SymmStep (r : C → C → Prop) : C → C → Prop :=
-  fun x y => r x y ∨ r y x
+abbrev SymmStep (r : C → C → Prop) : C → C → Prop :=
+  MathlibMini.Relation.SymmGen r
 
 /-- Reach along a symmetric step relation can be reversed. -/
 theorem Reach.symm_of_symmetric {s : C → C → Prop}
@@ -133,11 +133,11 @@ theorem Generated.of_reach_symmStep {r : C → C → Prop} {x y : C}
 theorem Generated.to_reach_symmStep {r : C → C → Prop} {x y : C}
     (h : Generated r x y) : Reach (SymmStep r) x y := by
   induction h with
-  | rel hxy => exact Reach.single (Or.inl hxy)
+  | rel _ _ hxy => exact Reach.single (Or.inl hxy)
   | refl x => exact Reach.refl
-  | symm _ ih =>
+  | symm _ _ _ ih =>
     exact Reach.symm_of_symmetric (fun _ _ hs => hs.symm) ih
-  | trans _ _ ih1 ih2 => exact Reach.trans ih1 ih2
+  | trans _ _ _ _ _ ih1 ih2 => exact Reach.trans ih1 ih2
 
 -- RR.DEFINES: PS.THM.GENERATED_IFF_REACH_SYMM_STEP
 /--

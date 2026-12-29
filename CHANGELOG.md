@@ -13,6 +13,50 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.11.0] - 2026-12-29
+
+### Added
+
+- Checks that `Reach`, `Generated`, and `SymmStep` keep their names, arguments,
+  and dot notation (`SETest.Persistence.Generated`).
+- Notes citing the related Mathlib results in the documentation of
+  `Commitment.Cardinality` and `Relation.Invariance`.
+
+### Changed
+
+- **`Reach`, `Generated`, and `SymmStep` are now other names for the closures
+  `ReflTransGen`, `EqvGen`, and `SymmGen` of `MathlibMini.Relation`**, which are
+  proved to agree with Mathlib's. They relate the same pairs as before.
+  Their names, research IDs, and theorems are unchanged, and so are the arguments
+  of `Reach.refl`, `Reach.tail`, `Generated.rel`, `Generated.refl`,
+  `Generated.symm`, and `Generated.trans`, which are now theorems.
+  To migrate, update proofs by `induction` or `cases` on a `Generated`
+  hypothesis, because the cases now name the related elements first:
+
+  | Before | After |
+  | ------ | ----- |
+  | `rel h` | `rel _ _ h` |
+  | `symm _ ih` | `symm _ _ _ ih` |
+  | `trans _ _ ih1 ih2` | `trans _ _ _ _ _ ih1 ih2` |
+
+  Cases on `Reach` are unchanged. Names that Lean generated for the earlier
+  definitions, such as `Generated.rec`, are gone; use `MathlibMini.Relation.EqvGen.rec`.
+- Updated `mathlib-mini` to v0.3.0. Its set-builder notation is now scoped, so
+  a file that writes `{ x | p x }` needs `open scoped MathlibMini`.
+- Updated Lean to v4.37.1 in the library and `lint/`, with Batteries v4.37.0
+  in `lint/`.
+- Batteries stays at v4.37.0 with Lean v4.37.1. Batteries has no v4.37.1 tag,
+  and v4.37.0 builds and lints without warnings on Lean v4.37.1.
+- The lint driver imports `Batteries.Linter` in place of the deprecated
+  `Batteries.Tactic.Lint`, and no longer has a `module` header.
+  It now also checks theorem proofs and the bodies of
+  definitions that are not exposed, which the header hid from
+  the linters. The list of linters is unchanged. One of them,
+  `unusedHavesSuffices`, finds nothing at present, because Batteries has turned
+  its test off.
+
+---
+
 ## [0.10.0] - 2026-12-27
 
 ### Added
@@ -478,7 +522,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-persistence/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.11.0
 [0.10.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.10.0
 [0.9.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.9.0
 [0.8.0]: https://github.com/structural-explainability/se-theory-persistence/releases/tag/v0.8.0
